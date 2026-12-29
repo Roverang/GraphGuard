@@ -10,6 +10,8 @@ GraphGuard compares three approaches on the same data, splits and metrics:
 2. The same models with graph-derived features added
 3. Graph neural networks
 
+**[Open the live dashboard](https://roverang.github.io/GraphGuard/)**
+
 ## Result
 
 **No, not in this test.** The best tabular model beat both graph approaches on later, unseen time periods.
@@ -80,7 +82,7 @@ pytest
 
 ## View the dashboard
 
-Open `dashboard/index.html` in a browser, or serve it locally at http://127.0.0.1:8765:
+Use the [live version](https://roverang.github.io/GraphGuard/), open `dashboard/index.html` in a browser, or serve it locally at http://127.0.0.1:8765:
 
 ```powershell
 python -m http.server 8765 --bind 127.0.0.1 --directory dashboard

@@ -11,6 +11,7 @@ Research question: does relational information improve illicit transaction detec
 - Fit scalers, imputers, thresholds and feature selection on training or validation data only, never on test data.
 - Never commit datasets, derived data, secrets, virtual environments or model weights.
 - Do not push to GitHub without explicit approval.
+- Do not add Claude co-author trailers to commits. The README discloses AI assistance.
 - Add a dependency only in the phase that needs it.
 
 ## Commands

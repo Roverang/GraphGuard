@@ -119,6 +119,10 @@ Tuning and freezing took about 100 minutes on a laptop CPU and skip finished mod
 
 Datasets are not included and must not be committed. Elliptic is licensed CC BY-NC-ND 4.0: non-commercial use, with no sharing of adapted versions.
 
+## AI assistance
+
+GraphGuard was built with substantial help from Claude Code, an AI coding assistant. It wrote much of the code, analysis and documentation under the author's direction. All reported results come from running the code in this repository.
+
 ## Licence
 
 GraphGuard's original source code is under the [MIT License](LICENSE). The licence does not cover any third-party dataset, which keeps its own terms.

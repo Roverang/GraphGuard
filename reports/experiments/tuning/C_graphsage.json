@@ -1,0 +1,366 @@
+{
+  "model": "C/graphsage",
+  "seconds": 1533.8,
+  "trials": [
+    {
+      "validation_ap": 0.830028,
+      "settings": {
+        "dropout": 0.0,
+        "hidden": 64,
+        "layers": 2,
+        "learning_rate": 0.006256837783419193,
+        "positive_weight": 1.0,
+        "weight_decay": 1e-05
+      },
+      "epochs": 60
+    },
+    {
+      "validation_ap": 0.827597,
+      "settings": {
+        "dropout": 0.0,
+        "hidden": 64,
+        "layers": 2,
+        "learning_rate": 0.01803164967638426,
+        "positive_weight": 1.0,
+        "weight_decay": 0.0
+      },
+      "epochs": 40
+    },
+    {
+      "validation_ap": 0.827393,
+      "settings": {
+        "dropout": 0.5,
+        "hidden": 128,
+        "layers": 2,
+        "learning_rate": 0.001913103678113234,
+        "positive_weight": 1.0,
+        "weight_decay": 0.0
+      },
+      "epochs": 200
+    },
+    {
+      "validation_ap": 0.826974,
+      "settings": {
+        "dropout": 0.2,
+        "hidden": 64,
+        "layers": 2,
+        "learning_rate": 0.01694503994906603,
+        "positive_weight": 8.0,
+        "weight_decay": 0.0
+      },
+      "epochs": 20
+    },
+    {
+      "validation_ap": 0.826213,
+      "settings": {
+        "dropout": 0.5,
+        "hidden": 64,
+        "layers": 1,
+        "learning_rate": 0.016182373766191225,
+        "positive_weight": 1.0,
+        "weight_decay": 0.001
+      },
+      "epochs": 125
+    },
+    {
+      "validation_ap": 0.82605,
+      "settings": {
+        "dropout": 0.5,
+        "hidden": 128,
+        "layers": 2,
+        "learning_rate": 0.002592421738366895,
+        "positive_weight": 8.0,
+        "weight_decay": 0.001
+      },
+      "epochs": 75
+    },
+    {
+      "validation_ap": 0.825692,
+      "settings": {
+        "dropout": 0.2,
+        "hidden": 64,
+        "layers": 2,
+        "learning_rate": 0.002586360036589114,
+        "positive_weight": 3.0,
+        "weight_decay": 1e-05
+      },
+      "epochs": 75
+    },
+    {
+      "validation_ap": 0.825161,
+      "settings": {
+        "dropout": 0.2,
+        "hidden": 64,
+        "layers": 2,
+        "learning_rate": 0.007370271679354487,
+        "positive_weight": 8.0,
+        "weight_decay": 0.001
+      },
+      "epochs": 30
+    },
+    {
+      "validation_ap": 0.824467,
+      "settings": {
+        "dropout": 0.2,
+        "hidden": 64,
+        "layers": 2,
+        "learning_rate": 0.001237143399766748,
+        "positive_weight": 3.0,
+        "weight_decay": 0.0
+      },
+      "epochs": 120
+    },
+    {
+      "validation_ap": 0.818465,
+      "settings": {
+        "dropout": 0.5,
+        "hidden": 64,
+        "layers": 2,
+        "learning_rate": 0.0032799397210704195,
+        "positive_weight": 1.0,
+        "weight_decay": 0.0
+      },
+      "epochs": 70
+    },
+    {
+      "validation_ap": 0.817835,
+      "settings": {
+        "dropout": 0.5,
+        "hidden": 128,
+        "layers": 1,
+        "learning_rate": 0.0023731025043582142,
+        "positive_weight": 1.0,
+        "weight_decay": 0.0
+      },
+      "epochs": 290
+    },
+    {
+      "validation_ap": 0.817676,
+      "settings": {
+        "dropout": 0.5,
+        "hidden": 32,
+        "layers": 2,
+        "learning_rate": 0.004593924831016641,
+        "positive_weight": 8.0,
+        "weight_decay": 1e-05
+      },
+      "epochs": 115
+    },
+    {
+      "validation_ap": 0.814824,
+      "settings": {
+        "dropout": 0.0,
+        "hidden": 128,
+        "layers": 2,
+        "learning_rate": 0.002973025421446984,
+        "positive_weight": 3.0,
+        "weight_decay": 0.001
+      },
+      "epochs": 65
+    },
+    {
+      "validation_ap": 0.814227,
+      "settings": {
+        "dropout": 0.0,
+        "hidden": 64,
+        "layers": 2,
+        "learning_rate": 0.004755068886907834,
+        "positive_weight": 8.0,
+        "weight_decay": 0.0
+      },
+      "epochs": 40
+    },
+    {
+      "validation_ap": 0.814181,
+      "settings": {
+        "dropout": 0.5,
+        "hidden": 32,
+        "layers": 2,
+        "learning_rate": 0.013885324965293369,
+        "positive_weight": 8.0,
+        "weight_decay": 1e-05
+      },
+      "epochs": 35
+    },
+    {
+      "validation_ap": 0.813027,
+      "settings": {
+        "dropout": 0.5,
+        "hidden": 64,
+        "layers": 1,
+        "learning_rate": 0.011393466446351874,
+        "positive_weight": 8.0,
+        "weight_decay": 0.0
+      },
+      "epochs": 145
+    },
+    {
+      "validation_ap": 0.812549,
+      "settings": {
+        "dropout": 0.5,
+        "hidden": 32,
+        "layers": 2,
+        "learning_rate": 0.014461835703563011,
+        "positive_weight": 1.0,
+        "weight_decay": 0.0
+      },
+      "epochs": 75
+    },
+    {
+      "validation_ap": 0.809558,
+      "settings": {
+        "dropout": 0.2,
+        "hidden": 128,
+        "layers": 2,
+        "learning_rate": 0.017534504067501937,
+        "positive_weight": 3.0,
+        "weight_decay": 0.0
+      },
+      "epochs": 50
+    },
+    {
+      "validation_ap": 0.808501,
+      "settings": {
+        "dropout": 0.0,
+        "hidden": 64,
+        "layers": 2,
+        "learning_rate": 0.0010617066858651274,
+        "positive_weight": 8.0,
+        "weight_decay": 0.001
+      },
+      "epochs": 95
+    },
+    {
+      "validation_ap": 0.806852,
+      "settings": {
+        "dropout": 0.0,
+        "hidden": 64,
+        "layers": 1,
+        "learning_rate": 0.0015226517123491522,
+        "positive_weight": 1.0,
+        "weight_decay": 0.001
+      },
+      "epochs": 260
+    },
+    {
+      "validation_ap": 0.804578,
+      "settings": {
+        "dropout": 0.2,
+        "hidden": 128,
+        "layers": 1,
+        "learning_rate": 0.012624176896733903,
+        "positive_weight": 3.0,
+        "weight_decay": 0.0
+      },
+      "epochs": 35
+    },
+    {
+      "validation_ap": 0.801451,
+      "settings": {
+        "dropout": 0.0,
+        "hidden": 64,
+        "layers": 1,
+        "learning_rate": 0.002935827690025272,
+        "positive_weight": 1.0,
+        "weight_decay": 1e-05
+      },
+      "epochs": 135
+    },
+    {
+      "validation_ap": 0.799979,
+      "settings": {
+        "dropout": 0.0,
+        "hidden": 32,
+        "layers": 1,
+        "learning_rate": 0.001357573524300469,
+        "positive_weight": 1.0,
+        "weight_decay": 0.0
+      },
+      "epochs": 170
+    },
+    {
+      "validation_ap": 0.797691,
+      "settings": {
+        "dropout": 0.0,
+        "hidden": 32,
+        "layers": 1,
+        "learning_rate": 0.005552862179143591,
+        "positive_weight": 1.0,
+        "weight_decay": 0.0
+      },
+      "epochs": 30
+    },
+    {
+      "validation_ap": 0.794182,
+      "settings": {
+        "dropout": 0.0,
+        "hidden": 32,
+        "layers": 1,
+        "learning_rate": 0.003460237931022212,
+        "positive_weight": 1.0,
+        "weight_decay": 0.001
+      },
+      "epochs": 55
+    },
+    {
+      "validation_ap": 0.79392,
+      "settings": {
+        "dropout": 0.0,
+        "hidden": 32,
+        "layers": 1,
+        "learning_rate": 0.003027829537156659,
+        "positive_weight": 1.0,
+        "weight_decay": 1e-05
+      },
+      "epochs": 65
+    },
+    {
+      "validation_ap": 0.793834,
+      "settings": {
+        "dropout": 0.0,
+        "hidden": 64,
+        "layers": 1,
+        "learning_rate": 0.0060843366042818365,
+        "positive_weight": 3.0,
+        "weight_decay": 1e-05
+      },
+      "epochs": 50
+    },
+    {
+      "validation_ap": 0.785684,
+      "settings": {
+        "dropout": 0.0,
+        "hidden": 64,
+        "layers": 1,
+        "learning_rate": 0.001337616669740878,
+        "positive_weight": 8.0,
+        "weight_decay": 0.0
+      },
+      "epochs": 170
+    },
+    {
+      "validation_ap": 0.783344,
+      "settings": {
+        "dropout": 0.0,
+        "hidden": 32,
+        "layers": 2,
+        "learning_rate": 0.004147791158458681,
+        "positive_weight": 8.0,
+        "weight_decay": 1e-05
+      },
+      "epochs": 55
+    },
+    {
+      "validation_ap": 0.776632,
+      "settings": {
+        "dropout": 0.0,
+        "hidden": 32,
+        "layers": 1,
+        "learning_rate": 0.002379720806966745,
+        "positive_weight": 8.0,
+        "weight_decay": 0.001
+      },
+      "epochs": 115
+    }
+  ]
+}

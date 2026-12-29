@@ -340,13 +340,37 @@ def run(processed: Path, reports: Path) -> dict:
     graph, drawing = analyse_graph(data, load_edges(processed, Partition.TRAIN))
     plots.degree_distributions(*drawing["degrees"], figures / "degree_distributions.png")
     plots.component_sizes(*drawing["components"], figures / "component_sizes.png")
-    plots.sampled_graph(*drawing["sample"], SEED, figures / "sampled_graph.png")
+    sample_labels, source, target, step = drawing["sample"]
+    layout = plots.graph_layout(len(sample_labels), source, target)
+    plots.sampled_graph(*drawing["sample"], layout, SEED, figures / "sampled_graph.png")
+    # For the dashboard: positions and labels only, with no transaction IDs or features.
+    sample = {
+        "time_step": step,
+        "nodes": [
+            {"x": round(float(layout[i][0]), 4), "y": round(float(layout[i][1]), 4), "label": label}
+            for i, label in enumerate(sample_labels)
+        ],
+        "edges": np.stack([source, target], axis=1).tolist(),
+    }
+    text = json.dumps(sample) + "\n"
+    (reports / "eda" / "sample_graph.json").write_text(text, encoding="utf-8", newline="\n")
 
     # Kept apart from the baseline: these are already graph features.
     other = load_partition(
         processed, manifest, Partition.TRAIN, use="separate", labelled_only=False
     )
-    separate = [f"f{i}" for i in manifest.allowed("separate")]
+    # Excluded time proxies are read here only to show the evidence for excluding them.
+    proxies = [f"f{i}" for group in manifest.groups for i in group.time_proxies]
+    steps = TIME_STEPS[Partition.TRAIN]
+    evidence = pd.read_parquet(
+        processed / "features.parquet",
+        columns=["tx_id", *proxies],
+        filters=[("time_step", ">=", steps.start), ("time_step", "<", steps.stop)],
+    )
+    other = other.merge(evidence, on="tx_id", validate="one_to_one")
+    separate = sorted(
+        [*(f"f{i}" for i in manifest.allowed("separate")), *proxies], key=lambda name: int(name[1:])
+    )
     separate_summary, _ = analyse_features(other, separate)
 
     steps_used = TIME_STEPS[Partition.TRAIN]

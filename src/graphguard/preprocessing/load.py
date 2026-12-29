@@ -10,6 +10,10 @@ from graphguard.features.manifest import FeatureManifest
 from graphguard.preprocessing.labels import Label, is_supervised
 from graphguard.preprocessing.split import TIME_STEPS, Partition
 
+# All released features, including those that use the future. Only for measuring how much they
+# inflate results, never for a headline comparison.
+LEAKY_REFERENCE = "leaky_reference"
+
 
 def _partition_filter(partition: Partition, final_evaluation: bool) -> list[tuple]:
     if partition is Partition.TEST and not final_evaluation:
@@ -44,10 +48,14 @@ def load_partition(
 
     Test data needs final_evaluation=True, so it cannot be loaded by accident.
     """
-    if use not in {"primary", "separate"}:
+    if use == LEAKY_REFERENCE:
+        numbers = range(2, manifest.feature_count + 1)
+    elif use in {"primary", "separate"}:
+        numbers = manifest.allowed(use)
+    else:
         raise ValueError(f"features marked {use!r} are not model inputs")
     in_partition = _partition_filter(partition, final_evaluation)
-    columns = [f"f{i}" for i in manifest.allowed(use)]
+    columns = [f"f{i}" for i in numbers]
     nodes = pd.read_parquet(
         processed_dir / "nodes.parquet",
         columns=["tx_id", "time_step", "label"],

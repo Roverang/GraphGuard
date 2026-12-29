@@ -1,0 +1,246 @@
+{
+  "model": "B/logistic_regression",
+  "seconds": 67.0,
+  "trials": [
+    {
+      "validation_ap": 0.738692,
+      "settings": {
+        "alpha": 743.3073841273534,
+        "class_weight": null
+      }
+    },
+    {
+      "validation_ap": 0.737584,
+      "settings": {
+        "alpha": 1514.9343663386126,
+        "class_weight": null
+      }
+    },
+    {
+      "validation_ap": 0.731458,
+      "settings": {
+        "alpha": 114.94196400307438,
+        "class_weight": null
+      }
+    },
+    {
+      "validation_ap": 0.728155,
+      "settings": {
+        "alpha": 69.52960214898175,
+        "class_weight": null
+      }
+    },
+    {
+      "validation_ap": 0.725889,
+      "settings": {
+        "alpha": 40.66695065393846,
+        "class_weight": null
+      }
+    },
+    {
+      "validation_ap": 0.720278,
+      "settings": {
+        "alpha": 8.559431203360216,
+        "class_weight": null
+      }
+    },
+    {
+      "validation_ap": 0.718473,
+      "settings": {
+        "alpha": 6.176761533672807,
+        "class_weight": null
+      }
+    },
+    {
+      "validation_ap": 0.710496,
+      "settings": {
+        "alpha": 1455.7916623227788,
+        "class_weight": {
+          "0": 1,
+          "1": 3
+        }
+      }
+    },
+    {
+      "validation_ap": 0.709815,
+      "settings": {
+        "alpha": 7817.928805172369,
+        "class_weight": null
+      }
+    },
+    {
+      "validation_ap": 0.709172,
+      "settings": {
+        "alpha": 1150.3861485898592,
+        "class_weight": {
+          "0": 1,
+          "1": 3
+        }
+      }
+    },
+    {
+      "validation_ap": 0.708357,
+      "settings": {
+        "alpha": 0.520914488688989,
+        "class_weight": null
+      }
+    },
+    {
+      "validation_ap": 0.707533,
+      "settings": {
+        "alpha": 799.1823454611507,
+        "class_weight": {
+          "0": 1,
+          "1": 3
+        }
+      }
+    },
+    {
+      "validation_ap": 0.707242,
+      "settings": {
+        "alpha": 0.5032153752306313,
+        "class_weight": null
+      }
+    },
+    {
+      "validation_ap": 0.705838,
+      "settings": {
+        "alpha": 0.2726757388008729,
+        "class_weight": null
+      }
+    },
+    {
+      "validation_ap": 0.704583,
+      "settings": {
+        "alpha": 0.19211659757411972,
+        "class_weight": null
+      }
+    },
+    {
+      "validation_ap": 0.703999,
+      "settings": {
+        "alpha": 7063.912950459881,
+        "class_weight": {
+          "0": 1,
+          "1": 3
+        }
+      }
+    },
+    {
+      "validation_ap": 0.699313,
+      "settings": {
+        "alpha": 256.50834317709916,
+        "class_weight": {
+          "0": 1,
+          "1": 3
+        }
+      }
+    },
+    {
+      "validation_ap": 0.698494,
+      "settings": {
+        "alpha": 225.52222523945784,
+        "class_weight": {
+          "0": 1,
+          "1": 3
+        }
+      }
+    },
+    {
+      "validation_ap": 0.695013,
+      "settings": {
+        "alpha": 131.1651571535808,
+        "class_weight": {
+          "0": 1,
+          "1": 3
+        }
+      }
+    },
+    {
+      "validation_ap": 0.685917,
+      "settings": {
+        "alpha": 23.334693280262705,
+        "class_weight": {
+          "0": 1,
+          "1": 3
+        }
+      }
+    },
+    {
+      "validation_ap": 0.683444,
+      "settings": {
+        "alpha": 1664.6722614124724,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "validation_ap": 0.683387,
+      "settings": {
+        "alpha": 15.414734761917094,
+        "class_weight": {
+          "0": 1,
+          "1": 3
+        }
+      }
+    },
+    {
+      "validation_ap": 0.679867,
+      "settings": {
+        "alpha": 1010.5405843110149,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "validation_ap": 0.679063,
+      "settings": {
+        "alpha": 8.264328927007726,
+        "class_weight": {
+          "0": 1,
+          "1": 3
+        }
+      }
+    },
+    {
+      "validation_ap": 0.668267,
+      "settings": {
+        "alpha": 401.01745237395005,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "validation_ap": 0.663796,
+      "settings": {
+        "alpha": 307.72018129755764,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "validation_ap": 0.65094,
+      "settings": {
+        "alpha": 116.22974618502182,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "validation_ap": 0.645428,
+      "settings": {
+        "alpha": 69.21859910208607,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "validation_ap": 0.643511,
+      "settings": {
+        "alpha": 55.47119471592127,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "validation_ap": 0.631678,
+      "settings": {
+        "alpha": 4.175466839389689,
+        "class_weight": "balanced"
+      }
+    }
+  ]
+}

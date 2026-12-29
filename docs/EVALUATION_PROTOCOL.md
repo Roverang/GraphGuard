@@ -71,7 +71,7 @@ Results are reported for the full test period and separately for steps 35-42 and
 - Test labels are never used to choose features, tune models or set thresholds.
 - The tree model chosen for A is also used for B.
 - Record training time and parameter counts.
-- Include the no-edge control, plus a shuffled-edge control for the GNN.
+- Include the no-edge control, plus a shuffled-edge control for the GNN. Both reuse the GNN's settings, so only the links differ. They are controls, not competitors: being untuned may put them at a slight disadvantage.
 
 ## Uncertainty and decision rule
 

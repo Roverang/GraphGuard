@@ -17,7 +17,7 @@ def test_future_and_unidentified_features_are_never_allowed():
     allowed = {*manifest.allowed("primary"), *manifest.allowed("separate")}
     future = {*range(23, 95), *range(131, 167)}
     unidentified = {4, 8, 16, *range(113, 119), *range(149, 155)}
-    assert allowed.isdisjoint(future | unidentified | {1})
+    assert allowed.isdisjoint(future | unidentified | {1, 101, 102, 104})
 
 
 def test_neighbourhood_features_stay_out_of_the_baseline():

@@ -1,0 +1,312 @@
+{
+  "model": "B/random_forest",
+  "seconds": 590.7,
+  "trials": [
+    {
+      "validation_ap": 0.720552,
+      "settings": {
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_depth": 20,
+        "class_weight": {
+          "0": 1,
+          "1": 3
+        }
+      }
+    },
+    {
+      "validation_ap": 0.717013,
+      "settings": {
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_depth": 20,
+        "class_weight": null
+      }
+    },
+    {
+      "validation_ap": 0.716491,
+      "settings": {
+        "min_samples_leaf": 20,
+        "max_features": "sqrt",
+        "max_depth": 10,
+        "class_weight": {
+          "0": 1,
+          "1": 3
+        }
+      }
+    },
+    {
+      "validation_ap": 0.715655,
+      "settings": {
+        "min_samples_leaf": 5,
+        "max_features": "sqrt",
+        "max_depth": null,
+        "class_weight": null
+      }
+    },
+    {
+      "validation_ap": 0.710393,
+      "settings": {
+        "min_samples_leaf": 50,
+        "max_features": "sqrt",
+        "max_depth": 10,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "validation_ap": 0.709372,
+      "settings": {
+        "min_samples_leaf": 20,
+        "max_features": "sqrt",
+        "max_depth": null,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "validation_ap": 0.70895,
+      "settings": {
+        "min_samples_leaf": 1,
+        "max_features": 0.3,
+        "max_depth": null,
+        "class_weight": null
+      }
+    },
+    {
+      "validation_ap": 0.707036,
+      "settings": {
+        "min_samples_leaf": 20,
+        "max_features": "sqrt",
+        "max_depth": 20,
+        "class_weight": null
+      }
+    },
+    {
+      "validation_ap": 0.703713,
+      "settings": {
+        "min_samples_leaf": 1,
+        "max_features": 0.3,
+        "max_depth": 10,
+        "class_weight": null
+      }
+    },
+    {
+      "validation_ap": 0.703425,
+      "settings": {
+        "min_samples_leaf": 5,
+        "max_features": 0.3,
+        "max_depth": null,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "validation_ap": 0.700051,
+      "settings": {
+        "min_samples_leaf": 5,
+        "max_features": 0.6,
+        "max_depth": 20,
+        "class_weight": {
+          "0": 1,
+          "1": 3
+        }
+      }
+    },
+    {
+      "validation_ap": 0.698484,
+      "settings": {
+        "min_samples_leaf": 1,
+        "max_features": 0.6,
+        "max_depth": 10,
+        "class_weight": {
+          "0": 1,
+          "1": 3
+        }
+      }
+    },
+    {
+      "validation_ap": 0.697691,
+      "settings": {
+        "min_samples_leaf": 5,
+        "max_features": 0.6,
+        "max_depth": 20,
+        "class_weight": null
+      }
+    },
+    {
+      "validation_ap": 0.696867,
+      "settings": {
+        "min_samples_leaf": 1,
+        "max_features": 0.6,
+        "max_depth": 5,
+        "class_weight": null
+      }
+    },
+    {
+      "validation_ap": 0.696637,
+      "settings": {
+        "min_samples_leaf": 20,
+        "max_features": 0.3,
+        "max_depth": 10,
+        "class_weight": null
+      }
+    },
+    {
+      "validation_ap": 0.695925,
+      "settings": {
+        "min_samples_leaf": 20,
+        "max_features": 0.3,
+        "max_depth": 10,
+        "class_weight": {
+          "0": 1,
+          "1": 3
+        }
+      }
+    },
+    {
+      "validation_ap": 0.695658,
+      "settings": {
+        "min_samples_leaf": 1,
+        "max_features": 0.6,
+        "max_depth": 20,
+        "class_weight": {
+          "0": 1,
+          "1": 3
+        }
+      }
+    },
+    {
+      "validation_ap": 0.695474,
+      "settings": {
+        "min_samples_leaf": 5,
+        "max_features": 0.3,
+        "max_depth": 5,
+        "class_weight": {
+          "0": 1,
+          "1": 3
+        }
+      }
+    },
+    {
+      "validation_ap": 0.695218,
+      "settings": {
+        "min_samples_leaf": 5,
+        "max_features": 0.6,
+        "max_depth": null,
+        "class_weight": null
+      }
+    },
+    {
+      "validation_ap": 0.694661,
+      "settings": {
+        "min_samples_leaf": 1,
+        "max_features": 0.6,
+        "max_depth": null,
+        "class_weight": {
+          "0": 1,
+          "1": 3
+        }
+      }
+    },
+    {
+      "validation_ap": 0.694098,
+      "settings": {
+        "min_samples_leaf": 20,
+        "max_features": 0.3,
+        "max_depth": 20,
+        "class_weight": {
+          "0": 1,
+          "1": 3
+        }
+      }
+    },
+    {
+      "validation_ap": 0.692519,
+      "settings": {
+        "min_samples_leaf": 50,
+        "max_features": "sqrt",
+        "max_depth": 5,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "validation_ap": 0.690746,
+      "settings": {
+        "min_samples_leaf": 50,
+        "max_features": 0.3,
+        "max_depth": null,
+        "class_weight": null
+      }
+    },
+    {
+      "validation_ap": 0.690578,
+      "settings": {
+        "min_samples_leaf": 50,
+        "max_features": 0.3,
+        "max_depth": 5,
+        "class_weight": null
+      }
+    },
+    {
+      "validation_ap": 0.690514,
+      "settings": {
+        "min_samples_leaf": 20,
+        "max_features": 0.3,
+        "max_depth": 5,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "validation_ap": 0.689703,
+      "settings": {
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_depth": 5,
+        "class_weight": {
+          "0": 1,
+          "1": 3
+        }
+      }
+    },
+    {
+      "validation_ap": 0.689014,
+      "settings": {
+        "min_samples_leaf": 5,
+        "max_features": "sqrt",
+        "max_depth": 5,
+        "class_weight": {
+          "0": 1,
+          "1": 3
+        }
+      }
+    },
+    {
+      "validation_ap": 0.68655,
+      "settings": {
+        "min_samples_leaf": 50,
+        "max_features": 0.3,
+        "max_depth": 20,
+        "class_weight": {
+          "0": 1,
+          "1": 3
+        }
+      }
+    },
+    {
+      "validation_ap": 0.674689,
+      "settings": {
+        "min_samples_leaf": 20,
+        "max_features": 0.6,
+        "max_depth": 10,
+        "class_weight": null
+      }
+    },
+    {
+      "validation_ap": 0.671179,
+      "settings": {
+        "min_samples_leaf": 50,
+        "max_features": 0.6,
+        "max_depth": 5,
+        "class_weight": "balanced"
+      }
+    }
+  ]
+}

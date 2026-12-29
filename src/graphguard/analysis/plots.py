@@ -215,13 +215,28 @@ def component_sizes(full: np.ndarray, labelled: np.ndarray, path: Path) -> None:
     _save(figure, path)
 
 
-def sampled_graph(
-    labels: list[str], source: np.ndarray, target: np.ndarray, step: int, seed: int, path: Path
-) -> None:
+def build_graph(node_count: int, source: np.ndarray, target: np.ndarray) -> nx.DiGraph:
     graph = nx.DiGraph()
-    graph.add_nodes_from(range(len(labels)))
+    graph.add_nodes_from(range(node_count))
     graph.add_edges_from(zip(source.tolist(), target.tolist(), strict=True))
-    layout = nx.kamada_kawai_layout(graph.to_undirected())
+    return graph
+
+
+def graph_layout(node_count: int, source: np.ndarray, target: np.ndarray) -> dict:
+    """Position for each node, using a deterministic force-directed layout."""
+    return nx.kamada_kawai_layout(build_graph(node_count, source, target).to_undirected())
+
+
+def sampled_graph(
+    labels: list[str],
+    source: np.ndarray,
+    target: np.ndarray,
+    step: int,
+    layout: dict,
+    seed: int,
+    path: Path,
+) -> None:
+    graph = build_graph(len(labels), source, target)
     figure, axes = plt.subplots(figsize=(8, 7))
     nx.draw_networkx_edges(
         graph, layout, ax=axes, edge_color="#9c9c9c", width=0.8, arrowsize=7, node_size=60

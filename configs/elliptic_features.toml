@@ -9,6 +9,7 @@
 #   excluded    not allowed, except in an experiment labelled "leaky reference"
 #
 # "unidentified" lists features whose meaning was never recovered. They are always excluded.
+# "time_proxies" lists features that nearly reveal the time step. They are always excluded.
 
 manifest_version = 1
 feature_count = 166
@@ -55,7 +56,8 @@ last = 130
 scope = "aggregated"
 use = "separate"
 unidentified = [113, 114, 115, 116, 117, 118]
-rationale = "Statistics of earlier transactions, so not flagged as future information. Kept out of the baseline because they are already graph features. f101-f106 describe block height, which can reveal the period."
+time_proxies = [101, 102, 104]
+rationale = "Statistics of earlier transactions, so not flagged as future information. Kept out of the baseline because they are already graph features. f101, f102 and f104 give block height and separate early from late training periods almost perfectly (reports/EDA_REPORT.md)."
 sources = ["elliptic_notice", "safar_2026", "safar_mapping"]
 
 [[groups]]

@@ -129,7 +129,7 @@ The sample expands outwards from one randomly chosen illicit transaction (seed {
 
 - Keep unlabelled transactions as neighbours.
 - With parent-only messages, about a quarter of transactions get no graph information. Report results separately for transactions with and without parents.
-- Decide on leaving f101, f102 and f104 out of the supplied-statistics experiment (decision D-016).
+- Features f101, f102 and f104 are excluded from the supplied-statistics experiment (decision D-016).
 
 ## Limits
 

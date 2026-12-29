@@ -20,11 +20,13 @@ class FeatureGroup:
     unidentified: tuple[int, ...]
     rationale: str
     sources: tuple[str, ...]
+    time_proxies: tuple[int, ...] = ()
 
     @property
-    def identified(self) -> tuple[int, ...]:
-        """Feature numbers in this group whose meaning is documented."""
-        return tuple(i for i in range(self.first, self.last + 1) if i not in self.unidentified)
+    def usable(self) -> tuple[int, ...]:
+        """Documented feature numbers in this group that do not reveal the time step."""
+        blocked = {*self.unidentified, *self.time_proxies}
+        return tuple(i for i in range(self.first, self.last + 1) if i not in blocked)
 
 
 @dataclass(frozen=True)
@@ -33,10 +35,10 @@ class FeatureManifest:
     groups: tuple[FeatureGroup, ...]
 
     def allowed(self, use: str) -> tuple[int, ...]:
-        """Return documented feature numbers for one use. Unidentified ones never appear."""
+        """Return usable feature numbers for one use. Unidentified features never appear."""
         if use not in USES:
             raise ValueError(f"unknown use {use!r}; expected one of {sorted(USES)}")
-        return tuple(i for group in self.groups if group.use == use for i in group.identified)
+        return tuple(i for group in self.groups if group.use == use for i in group.usable)
 
 
 def load_manifest(path: Path) -> FeatureManifest:
@@ -50,6 +52,7 @@ def load_manifest(path: Path) -> FeatureManifest:
                 **group,
                 "unidentified": tuple(group["unidentified"]),
                 "sources": tuple(group["sources"]),
+                "time_proxies": tuple(group.get("time_proxies", ())),
             }
         )
         for group in raw["groups"]
@@ -57,8 +60,8 @@ def load_manifest(path: Path) -> FeatureManifest:
     for group in groups:
         if group.scope not in SCOPES or group.use not in USES:
             raise ValueError(f"group {group.name!r} has an invalid scope or use")
-        if not all(group.first <= i <= group.last for i in group.unidentified):
-            raise ValueError(f"group {group.name!r} lists unidentified features outside its range")
+        if not all(group.first <= i <= group.last for i in group.unidentified + group.time_proxies):
+            raise ValueError(f"group {group.name!r} blocks features outside its range")
         if not group.sources or not set(group.sources) <= raw["sources"].keys():
             raise ValueError(f"group {group.name!r} has missing or undefined sources")
 

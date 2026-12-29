@@ -97,28 +97,19 @@ def expected_homophily_within_groups(
     return float(expected / len(group))
 
 
-def snowball_sample(
-    start: int, node_count: int, source: np.ndarray, target: np.ndarray, size: int, seed: int
-) -> np.ndarray:
-    """Collect up to `size` nodes by expanding outwards from `start`, ignoring direction.
+def synthetic_graph(size: int = 60, seed: int = 0) -> tuple[list[str], np.ndarray, np.ndarray]:
+    """A made-up transaction graph for illustrations: labels, sources and targets.
 
-    Neighbours are visited in a seeded random order. This is an illustration, not an unbiased
-    sample: well-connected nodes are over-represented.
+    It uses no Elliptic data. Each node gets one or two random earlier parents, and labels are
+    random too, so nothing about real transactions can be read from it.
     """
     rng = np.random.default_rng(seed)
-    ends = np.concatenate([source, target])
-    others = np.concatenate([target, source])
-    order = np.argsort(ends, kind="stable")
-    others = others[order]
-    offsets = np.concatenate([[0], np.cumsum(np.bincount(ends, minlength=node_count))])
-
-    chosen, queue = {start}, [start]
-    while queue and len(chosen) < size:
-        node = queue.pop(0)
-        for neighbour in rng.permutation(np.unique(others[offsets[node] : offsets[node + 1]])):
-            if len(chosen) == size:
-                break
-            if int(neighbour) not in chosen:
-                chosen.add(int(neighbour))
-                queue.append(int(neighbour))
-    return np.array(sorted(chosen))
+    source, target = [], []
+    for child in range(1, size):
+        parents = rng.choice(
+            child, size=min(child, rng.choice([1, 2], p=[0.9, 0.1])), replace=False
+        )
+        source += parents.tolist()
+        target += [child] * len(parents)
+    labels = rng.choice(["illicit", "licit", "unknown"], size=size, p=[0.2, 0.4, 0.4]).tolist()
+    return labels, np.array(source), np.array(target)

@@ -77,7 +77,7 @@ th{color:var(--muted);font-weight:500}
 <div id="labels"></div>
 </section>
 <section class="card">
-<h2>A sample of the transaction graph</h2>
+<h2>Synthetic example of a transaction graph</h2>
 <p class="muted" id="graph-note"></p>
 <div class="controls" id="graph-key"></div>
 <div id="graph"></div>
@@ -158,14 +158,14 @@ function drawAll(){drawModels();drawTime();drawLabels()}
 let last=0;addEventListener('resize',()=>{if(innerWidth!==last){last=innerWidth;drawAll()}});drawAll();
 
 const G=D.graph,GC={illicit:'orange',licit:'blue',unknown:'grey'};
-$('graph-note').textContent=`${G.nodes.length} linked transactions from training step ${G.time_step}. Arrows follow the money. Hover over a dot to see its links. This is an illustration, not an unbiased sample.`;
+$('graph-note').textContent=`Made-up data, not real transactions. The ${G.nodes.length} dots, their links and their labels are random. Arrows follow the money. Hover over a dot to see its links.`;
 $('graph-key').innerHTML=key(Object.entries(GC).map(([n,c])=>[c,n]));
 (()=>{const W=700,H=520,xs=G.nodes.map(n=>n.x),ys=G.nodes.map(n=>n.y),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);
   const X=v=>14+(v-a)/(b-a)*(W-28),Y=v=>14+(d-v)/(d-c)*(H-28),inn=G.nodes.map(()=>0),out=G.nodes.map(()=>0);
   G.edges.forEach(([p,q])=>{out[p]++;inn[q]++});
   const e=G.edges.map(([p,q])=>{const x1=X(G.nodes[p].x),y1=Y(G.nodes[p].y),x2=X(G.nodes[q].x),y2=Y(G.nodes[q].y),l=Math.hypot(x2-x1,y2-y1)||1;return `<line data-a="${p}" data-b="${q}" x1="${x1}" y1="${y1}" x2="${x2-(x2-x1)/l*7}" y2="${y2-(y2-y1)/l*7}" stroke="${css('grey')}" stroke-width="1" marker-end="url(#arrow)"/>`}).join('');
-  const n=G.nodes.map((v,i)=>`<circle data-n="${i}" tabindex="0" cx="${X(v.x)}" cy="${Y(v.y)}" r="6" fill="${css(GC[v.label])}" stroke="${css('surface')}" stroke-width="1.5" data-tip="Label: ${v.label}\nParents in sample: ${inn[i]}\nChildren in sample: ${out[i]}"/>`).join('');
-  $('graph').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sampled transaction graph"><defs><marker id="arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L6,3L0,6z" fill="${css('grey')}"/></marker></defs>${e}${n}</svg>`;
+  const n=G.nodes.map((v,i)=>`<circle data-n="${i}" tabindex="0" cx="${X(v.x)}" cy="${Y(v.y)}" r="6" fill="${css(GC[v.label])}" stroke="${css('surface')}" stroke-width="1.5" data-tip="Label: ${v.label}\nParents: ${inn[i]}\nChildren: ${out[i]}"/>`).join('');
+  $('graph').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Synthetic transaction graph"><defs><marker id="arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L6,3L0,6z" fill="${css('grey')}"/></marker></defs>${e}${n}</svg>`;
   const L=[...$('graph').querySelectorAll('line')],focus=i=>L.forEach(l=>{const on=i==null||l.dataset.a==i||l.dataset.b==i;l.style.opacity=on?1:.12;l.style.strokeWidth=i!=null&&on?2:1});
   $('graph').querySelectorAll('circle').forEach(q=>{q.addEventListener('pointerenter',()=>focus(q.dataset.n));q.addEventListener('pointerleave',()=>focus(null));q.addEventListener('focus',()=>focus(q.dataset.n));q.addEventListener('blur',()=>focus(null))});
 })();

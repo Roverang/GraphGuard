@@ -86,6 +86,10 @@ def dashboard_data(results: dict, eda: dict, graph: dict) -> dict:
                 },
             }
         )
+    if graph.get("synthetic") is not True:
+        raise ValueError(
+            "Only a synthetic graph may be published: the dataset licence forbids more"
+        )
     test, chosen = results["test_set"], results["selected_on_validation"]
     baseline, with_graph = chosen["baseline"], chosen["graph_features"]
     steps = list(test["by_step"])
@@ -157,7 +161,7 @@ def main() -> None:
     data = dashboard_data(
         read("experiments/test_results.json"),
         read("eda/summary.json"),
-        read("eda/sample_graph.json"),
+        read("eda/synthetic_graph.json"),
     )
     template = (HERE / "template.html").read_text(encoding="utf-8")
     text = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")

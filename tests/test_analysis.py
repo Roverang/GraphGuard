@@ -20,7 +20,7 @@ from graphguard.analysis.graph import (
     expected_homophily_within_groups,
     induced_edges,
     label_mixing,
-    snowball_sample,
+    synthetic_graph,
 )
 
 # 0 -> 1 -> 2, 0 -> 2, 3 -> 4, and node 5 alone
@@ -132,8 +132,9 @@ def test_within_group_expectation_removes_differences_between_groups():
     assert expected_homophily_within_groups(labels, labels, np.array([0, 0, 1, 1])) == 1
 
 
-def test_snowball_sample_is_reproducible_and_connected():
-    first = snowball_sample(0, 6, SOURCE, TARGET, size=2, seed=7)
-    assert first.tolist() == snowball_sample(0, 6, SOURCE, TARGET, size=2, seed=7).tolist()
-    assert len(first) == 2 and 0 in first
-    assert snowball_sample(0, 6, SOURCE, TARGET, size=50, seed=7).tolist() == [0, 1, 2]
+def test_synthetic_graph_is_repeatable_and_links_run_forward():
+    labels, source, target = synthetic_graph(size=30, seed=1)
+    again = synthetic_graph(size=30, seed=1)
+    assert labels == again[0] and np.array_equal(source, again[1])
+    assert len(labels) == 30 and (source < target).all()
+    assert set(target.tolist()) == set(range(1, 30))  # Every later node has a parent.

@@ -227,13 +227,11 @@ def graph_layout(node_count: int, source: np.ndarray, target: np.ndarray) -> dic
     return nx.kamada_kawai_layout(build_graph(node_count, source, target).to_undirected())
 
 
-def sampled_graph(
+def synthetic_graph(
     labels: list[str],
     source: np.ndarray,
     target: np.ndarray,
-    step: int,
     layout: dict,
-    seed: int,
     path: Path,
 ) -> None:
     graph = build_graph(len(labels), source, target)
@@ -258,6 +256,6 @@ def sampled_graph(
         for name in present
     ]
     axes.legend(handles=handles, loc="upper left")
-    axes.set_title(f"{len(labels)} linked transactions from time step {step} (seed {seed})")
+    axes.set_title("Synthetic example: made-up transactions, not Elliptic data")
     axes.axis("off")
     _save(figure, path)

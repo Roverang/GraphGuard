@@ -29,7 +29,7 @@ AP is average precision; a random ranking would score about 0.065.
 
 See the [full results and limitations](reports/RESULTS.md).
 
-![Dashboard showing model comparisons, performance over time and the transaction graph](docs/images/dashboard.png)
+![Dashboard showing model comparisons, performance over time and a synthetic example graph](docs/images/dashboard.png)
 
 ## How it works
 

@@ -24,6 +24,7 @@ Status is **Accepted**, **Proposed** (needs approval) or **Resolved** (no longer
 | D-018 | 2026-12-29 | Both GNN controls reuse the GNN's settings instead of being tuned | Saves time and isolates the effect of links. Decided before the test period was scored | Accepted |
 | D-019 | 2026-12-30 | Speed up the bootstrap after the first analysis run timed out | Same method and samples; matched the old code on synthetic data. No results had been seen | Accepted |
 | D-020 | 2026-12-30 | Dashboard is one static HTML file built from saved results | Needs no server or extra packages, and cannot retrain models | Accepted |
+| D-021 | 2026-12-30 | Replace the real 120-transaction graph sample with a synthetic one, and remove the real sample from the unpublished Git history | The licence does not allow sharing adapted data. Commit order, dates and results are unchanged, but commit IDs from Phase 02 on are new | Accepted |
 
 ## Open questions
 

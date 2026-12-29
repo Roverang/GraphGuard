@@ -25,7 +25,7 @@ def results():
 def test_dashboard_matches_saved_results(results):
     eda, graph = (
         json.loads((ROOT / "reports" / "eda" / name).read_text(encoding="utf-8"))
-        for name in ("summary.json", "sample_graph.json")
+        for name in ("summary.json", "synthetic_graph.json")
     )
     data = load(ROOT / "dashboard" / "build.py").dashboard_data(results, eda, graph)
     page = (ROOT / "dashboard" / "index.html").read_text(encoding="utf-8")
@@ -56,3 +56,8 @@ def test_reliable_gain_follows_the_protocol(results):
     for row in results["comparisons"].values():
         expected = row["ci95"][0] > 0 and row["smallest_difference_leaving_one_step_out"] > 0
         assert row["reliable_gain"] == expected
+
+
+def test_dashboard_refuses_a_real_transaction_graph(results):
+    with pytest.raises(ValueError, match="synthetic"):
+        load(ROOT / "dashboard" / "build.py").dashboard_data(results, {}, {"nodes": []})

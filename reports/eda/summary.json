@@ -3,8 +3,7 @@
     "partition": "train",
     "first_time_step": 1,
     "last_time_step": 29,
-    "seed": 0,
-    "sample_size": 120
+    "seed": 0
   },
   "labels": {
     "counts": {

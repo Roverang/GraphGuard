@@ -111,9 +111,9 @@ Among the {graph[label_mixing][edges]:,} training edges with two labelled ends:
 
 **This is not proof that graph models will work.** Labels were assigned by entity, so linked transactions run by the same entity share a label by construction. It also covers only edges where both labels are known.
 
-![Sampled graph](eda/figures/sampled_graph.png)
+![Synthetic example graph](eda/figures/synthetic_graph.png)
 
-The sample expands outwards from one randomly chosen illicit transaction (seed {scope[seed]}). It illustrates the structure and is not an unbiased sample.
+This picture is **synthetic**: its links and labels are random and contain no Elliptic data. It only shows what a transaction graph looks like. The dataset licence does not allow sharing real transactions.
 
 ## Implications for later phases
 

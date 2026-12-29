@@ -46,7 +46,7 @@ def test_analysis_runs_and_ignores_later_periods(tmp_path, monkeypatch):
     assert summary["graph"]["edges"] == 29 * 11
     assert len(list((first / "reports" / "eda" / "figures").glob("*.png"))) == 9
 
-    for name in ("feature_distributions", "correlation_heatmap", "sampled_graph"):
+    for name in ("feature_distributions", "correlation_heatmap", "synthetic_graph"):
         monkeypatch.setattr(script.plots, name, lambda *args: None)
     second = synthetic_dataset(tmp_path / "second", "1", 1000.0)
     script.run(second, second / "reports")

@@ -26,7 +26,6 @@ from graphguard.resources import peak_memory_mb
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE = Path(__file__).with_name("eda_report_template.md")
 SEED = 0
-SAMPLE_SIZE = 120
 EARLY_STEPS = range(1, 16)  # The rest of training (16-29) is the later period.
 
 # Meanings recovered by Safar et al. (2026), not published by Elliptic.
@@ -210,15 +209,9 @@ def analyse_graph(data: pd.DataFrame, edges: pd.DataFrame) -> tuple[dict, dict]:
         "per_step": per_step,
     }
 
-    rng = np.random.default_rng(SEED)
-    start = int(rng.choice(np.flatnonzero(illicit)))
-    chosen = graph_stats.snowball_sample(start, count, source, target, SAMPLE_SIZE, SEED)
-    keep = np.isin(np.arange(count), chosen)
-    sample_source, sample_target = graph_stats.induced_edges(keep, source, target)
     drawing = {
         "degrees": (incoming, outgoing),
         "components": (full, labelled_only),
-        "sample": (label[keep].tolist(), sample_source, sample_target, int(step[start])),
     }
     return summary, drawing
 
@@ -340,20 +333,20 @@ def run(processed: Path, reports: Path) -> dict:
     graph, drawing = analyse_graph(data, load_edges(processed, Partition.TRAIN))
     plots.degree_distributions(*drawing["degrees"], figures / "degree_distributions.png")
     plots.component_sizes(*drawing["components"], figures / "component_sizes.png")
-    sample_labels, source, target, step = drawing["sample"]
-    layout = plots.graph_layout(len(sample_labels), source, target)
-    plots.sampled_graph(*drawing["sample"], layout, SEED, figures / "sampled_graph.png")
-    # For the dashboard: positions and labels only, with no transaction IDs or features.
-    sample = {
-        "time_step": step,
+    # The dataset licence does not allow sharing real transactions, so the example is made up.
+    example_labels, source, target = graph_stats.synthetic_graph(seed=SEED)
+    layout = plots.graph_layout(len(example_labels), source, target)
+    plots.synthetic_graph(example_labels, source, target, layout, figures / "synthetic_graph.png")
+    example = {
+        "synthetic": True,
         "nodes": [
             {"x": round(float(layout[i][0]), 4), "y": round(float(layout[i][1]), 4), "label": label}
-            for i, label in enumerate(sample_labels)
+            for i, label in enumerate(example_labels)
         ],
         "edges": np.stack([source, target], axis=1).tolist(),
     }
-    text = json.dumps(sample) + "\n"
-    (reports / "eda" / "sample_graph.json").write_text(text, encoding="utf-8", newline="\n")
+    text = json.dumps(example) + "\n"
+    (reports / "eda" / "synthetic_graph.json").write_text(text, encoding="utf-8", newline="\n")
 
     # Kept apart from the baseline: these are already graph features.
     other = load_partition(
@@ -381,7 +374,6 @@ def run(processed: Path, reports: Path) -> dict:
                 "first_time_step": steps_used.start,
                 "last_time_step": steps_used.stop - 1,
                 "seed": SEED,
-                "sample_size": SAMPLE_SIZE,
             },
             "labels": labels,
             "features": {

@@ -1,6 +1,6 @@
 # Dataset research
 
-Checked on 2026-12-29. No dataset has been downloaded; facts come from publisher pages, papers and official repositories. Items marked **unverified** could not be confirmed from a primary source.
+Checked on 2026-12-29. Elliptic has since been downloaded and verified ([quality report](../reports/DATA_QUALITY.md)); no other dataset has been downloaded. Facts come from publisher pages, papers and official repositories. Items marked **unverified** could not be confirmed from a primary source.
 
 ## Recommendation
 

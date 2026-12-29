@@ -1,0 +1,74 @@
+{
+  "source": {
+    "url": "https://www.kaggle.com/datasets/ellipticco/elliptic-data-set",
+    "version": 1,
+    "licence": "CC BY-NC-ND 4.0"
+  },
+  "acquired": "2026-12-29",
+  "archive": {
+    "bytes": 153218318,
+    "sha256": "70ed052c52002392720615a03261039b62d1ad594f6081ad021cb174a8ad5717"
+  },
+  "archive_members_bytes": {
+    "elliptic_bitcoin_dataset/elliptic_txs_classes.csv": 3305144,
+    "elliptic_bitcoin_dataset/elliptic_txs_edgelist.csv": 4470584,
+    "elliptic_bitcoin_dataset/elliptic_txs_features.csv": 689683771
+  },
+  "outputs": {
+    "nodes.parquet": {
+      "bytes": 1024797,
+      "sha256": "9a0a0f2e376b42405493b2058a9b1c8dd800f59dd3e2c2095943c9ee8eec7ef6"
+    },
+    "features.parquet": {
+      "bytes": 78797123,
+      "sha256": "4f4406da99aab2e22f5e16c2e774d772f18d1f47f19ca2db3cba618dbeae5ee2"
+    },
+    "edges.parquet": {
+      "bytes": 1999225,
+      "sha256": "285d0df698afc59e4b9308fe5cbdbcc46070f9a866e0c94b3d5ce7e9c10c2e54"
+    }
+  },
+  "summary": {
+    "transactions": 203769,
+    "edges": 234355,
+    "time_steps": 49,
+    "feature_columns_including_time_step": 166,
+    "labels": {
+      "illicit": 4545,
+      "licit": 42019,
+      "unknown": 157205
+    },
+    "partitions": {
+      "train": {
+        "transactions": 120804,
+        "labelled": 26381,
+        "first_time_step": 1,
+        "last_time_step": 29,
+        "illicit": 2871
+      },
+      "validation": {
+        "transactions": 15461,
+        "labelled": 3513,
+        "first_time_step": 30,
+        "last_time_step": 34,
+        "illicit": 591
+      },
+      "test": {
+        "transactions": 67504,
+        "labelled": 16670,
+        "first_time_step": 35,
+        "last_time_step": 49
+      }
+    }
+  },
+  "run": {
+    "seconds": 11.2,
+    "memory_mb": {
+      "peak_resident": 543.1,
+      "peak_committed": 601.9
+    },
+    "python": "3.12.3",
+    "pandas": "3.1.2",
+    "pyarrow": "27.0.0"
+  }
+}

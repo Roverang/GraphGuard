@@ -1,0 +1,49 @@
+"""Load ingested data one partition at a time, using only features the manifest allows."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pandas as pd
+
+from graphguard.features.manifest import FeatureManifest
+from graphguard.preprocessing.labels import Label, is_supervised
+from graphguard.preprocessing.split import TIME_STEPS, Partition
+
+
+def load_partition(
+    processed_dir: Path,
+    manifest: FeatureManifest,
+    partition: Partition,
+    *,
+    use: str = "primary",
+    labelled_only: bool = True,
+    final_evaluation: bool = False,
+) -> pd.DataFrame:
+    """Return tx_id, time_step, label and the features allowed for one use.
+
+    Test data needs final_evaluation=True, so it cannot be loaded by accident.
+    """
+    if use not in {"primary", "separate"}:
+        raise ValueError(f"features marked {use!r} are not model inputs")
+    if partition is Partition.TEST and not final_evaluation:
+        raise PermissionError("test data is reserved: pass final_evaluation=True")
+
+    steps = TIME_STEPS[partition]
+    in_partition = [("time_step", ">=", steps.start), ("time_step", "<", steps.stop)]
+    columns = [f"f{i}" for i in manifest.allowed(use)]
+    nodes = pd.read_parquet(
+        processed_dir / "nodes.parquet",
+        columns=["tx_id", "time_step", "label"],
+        filters=in_partition,
+    )
+    features = pd.read_parquet(
+        processed_dir / "features.parquet", columns=["tx_id", *columns], filters=in_partition
+    )
+    data = nodes.merge(features, on="tx_id", how="inner", validate="one_to_one")
+    if not len(data) == len(nodes) == len(features):
+        raise ValueError("nodes and features do not match; run ingestion again")
+    if labelled_only:
+        supervised = [label.value for label in Label if is_supervised(label)]
+        data = data[data["label"].isin(supervised)].reset_index(drop=True)
+    return data

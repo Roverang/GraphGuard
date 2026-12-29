@@ -12,7 +12,7 @@ GraphGuard compares three approaches on the same data, splits and metrics:
 
 ## Status
 
-Phase 01 (data and leakage checks) is in progress. The feature manifest, label mapping and temporal split are ready; download and ingestion are not. **No dataset has been downloaded, no model has been trained, and there are no results yet.**
+Phase 01 (data and leakage checks) is complete. The Elliptic data is ingested, and [every published count matches](reports/DATA_QUALITY.md). **No model has been trained, and there are no results yet.**
 
 The primary dataset is the Elliptic Bitcoin dataset. In December 2026 its publisher confirmed that 108 of its 166 features use information from after the transaction. GraphGuard excludes those features from its main experiments, but some leakage remains. See [docs/DATASET_RESEARCH.md](docs/DATASET_RESEARCH.md).
 

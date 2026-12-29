@@ -1,6 +1,6 @@
 # Decisions
 
-Status is **Accepted** or **Proposed** (needs approval).
+Status is **Accepted**, **Proposed** (needs approval) or **Resolved** (no longer applies).
 
 | ID | Date | Decision | Reason | Status |
 |---|---|---|---|---|
@@ -14,7 +14,10 @@ Status is **Accepted** or **Proposed** (needs approval).
 | D-008 | 2026-12-29 | Present the project as AML research | Elliptic labels illicit entities, not card fraud | Accepted |
 | D-009 | 2026-12-29 | MIT licence for original source code only | Datasets keep their own terms | Accepted |
 | D-010 | 2026-12-29 | Default branch is `main` | Common convention | Accepted |
-| D-011 | 2026-12-29 | Pause Phase 01 before download and installation | C: had 9.23 GB free against a 10 GB minimum, and free RAM was below 0.5 GB | Accepted |
+| D-011 | 2026-12-29 | Pause Phase 01 before download and installation | C: had 9.23 GB free against a 10 GB minimum, and free RAM was below 0.5 GB | Resolved |
+| D-012 | 2026-12-29 | Add NumPy, pandas and PyArrow | Needed for ingestion and loading | Accepted |
+| D-013 | 2026-12-29 | Lower the ingestion RAM requirement from 4 GB to 1.5 GB free | The first figure was a guess; streaming from the zip peaked at about 600 MB | Accepted |
+| D-014 | 2026-12-29 | The loader refuses test data unless `final_evaluation=True` | Keeps the test period reserved | Accepted |
 
 ## Open questions
 

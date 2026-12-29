@@ -22,6 +22,8 @@ Status is **Accepted**, **Proposed** (needs approval) or **Resolved** (no longer
 | D-016 | 2026-12-29 | Leave parent block-height features f101, f102 and f104 out of the separate experiment | In training they almost perfectly separate early from late periods, so they act as a clock | Accepted |
 | D-017 | 2026-12-29 | Use CPU PyTorch and a small custom GraphSAGE layer | The graph fits in memory; the GPU build needs several GB more, and one layer does not justify a graph library | Accepted |
 | D-018 | 2026-12-29 | Both GNN controls reuse the GNN's settings instead of being tuned | Saves time and isolates the effect of links. Decided before the test period was scored | Accepted |
+| D-019 | 2026-12-30 | Speed up the bootstrap after the first analysis run timed out | Same method and samples; matched the old code on synthetic data. No results had been seen | Accepted |
+| D-020 | 2026-12-30 | Dashboard is one static HTML file built from saved results | Needs no server or extra packages, and cannot retrain models | Accepted |
 
 ## Open questions
 

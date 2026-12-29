@@ -16,7 +16,7 @@ Final algorithm choices depend on the dataset passing the Phase 01 checks. The f
 |---|---|---|---|
 | A. Tabular | Logistic regression; random forest or gradient-boosted trees | 18 documented transaction features | Baseline without relations |
 | B. Graph-enhanced | Same models as A | A + our own features from the released graph, using earlier transactions only | Value of relations as features |
-| B2. Supplied aggregates | Same models as A | A + the 30 documented parent statistics | Value of the supplied graph features; reported separately because they use neighbours outside the released graph |
+| B2. Supplied aggregates | Same models as A | A + 27 of the 30 documented parent statistics (D-016) | Value of the supplied graph features; reported separately because they use neighbours outside the released graph |
 | C. GNN | GraphSAGE first; at most one more | Same features as A + parent-to-child edges | Value of learned relations |
 | C0. No-edge control | Same network as C with edges removed | Same features as A | Separates graph value from network value |
 | L. Leaky reference | Same models as A | All features | Size of the inflation; never a headline result |
@@ -29,7 +29,7 @@ GraphSAGE comes first because it is designed to apply to unseen nodes, which mat
 
 - Reproducible data preparation, features, models and evaluation
 - Uncertainty estimates and per-period results
-- A results dashboard in a later phase
+- A results dashboard
 
 ## Out of scope
 

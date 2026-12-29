@@ -48,19 +48,22 @@ def bootstrap_weights(strata: np.ndarray, samples: int, seed: int) -> np.ndarray
 
 
 def weighted_average_precision(
-    positive: np.ndarray, scores: np.ndarray, weights: np.ndarray, chunk: int = 100
+    positive: np.ndarray, scores: np.ndarray, weights: np.ndarray, chunk: int = 16
 ) -> np.ndarray:
     """Average precision for every row of bootstrap weights. Tied scores count as one step."""
     order = np.argsort(-scores, kind="stable")
-    ends = np.append(np.flatnonzero(np.diff(scores[order])), len(scores) - 1)
-    is_positive = positive[order]
+    ordered = scores[order]
+    hit_rows = np.flatnonzero(positive[order])
+    # Position of the last row sharing each positive's score, and the positives up to there.
+    ends = np.searchsorted(-ordered, -ordered[hit_rows], side="right") - 1
+    hits_until = np.searchsorted(hit_rows, ends, side="right") - 1
     result = np.empty(len(weights))
-    for start in range(0, len(weights), chunk):
-        drawn = weights[start : start + chunk][:, order].astype(np.float64)
-        hits = np.cumsum(drawn * is_positive, axis=1)[:, ends]
-        flagged = np.cumsum(drawn, axis=1)[:, ends]
-        precision = np.divide(hits, flagged, out=np.zeros_like(hits), where=flagged > 0)
-        gained = np.diff(hits, axis=1, prepend=0)
+    for start in range(0, len(weights), chunk):  # Small blocks stay in the processor cache.
+        drawn = weights[start : start + chunk].take(order, axis=1)
+        flagged = np.cumsum(drawn, axis=1, dtype=np.int32)[:, ends]
+        gained = drawn[:, hit_rows]
+        hits = np.cumsum(gained, axis=1, dtype=np.int32)
+        precision = hits[:, hits_until] / np.maximum(flagged, 1)
         result[start : start + chunk] = (gained * precision).sum(axis=1) / hits[:, -1]
     return result
 

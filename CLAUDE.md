@@ -3,7 +3,7 @@
 Research question: does relational information improve illicit transaction detection (AML) over tabular ML under leakage-mitigated evaluation?
 
 ## Rules
-- Work on one approved phase at a time (`docs/ROADMAP.md`). Stop at the end of each phase.
+- All roadmap phases are complete. The test period has been scored: do not tune or select models using its results.
 - Never invent data, metrics or findings. Every reported number must come from a run in this repository or carry a citation.
 - `docs/EVALUATION_PROTOCOL.md` is binding. Log any change to it in `docs/DECISIONS.md` before looking at test results.
 - Choose Elliptic features only through `configs/elliptic_features.toml`. Excluded features are allowed only in the arm labelled "leaky reference".
@@ -21,6 +21,7 @@ Use the project virtual environment (`.venv`, Python 3.12).
     ruff check .
     ruff format --check .
     pytest
+    python dashboard/build.py
 
 ## Development machine
 - Windows 11, 16 GB RAM, RTX 3050 Laptop GPU with 4 GB of memory.

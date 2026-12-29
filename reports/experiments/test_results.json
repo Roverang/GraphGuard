@@ -1,0 +1,1079 @@
+{
+  "test_set": {
+    "labelled": 16670,
+    "illicit": 1083,
+    "illicit_share": 0.064967,
+    "with_parent_share": 0.65111,
+    "illicit_share_with_parent": 0.071587,
+    "illicit_share_without_parent": 0.052613,
+    "by_step": {
+      "35": {
+        "labelled": 1341,
+        "illicit": 182
+      },
+      "36": {
+        "labelled": 1708,
+        "illicit": 33
+      },
+      "37": {
+        "labelled": 498,
+        "illicit": 40
+      },
+      "38": {
+        "labelled": 756,
+        "illicit": 111
+      },
+      "39": {
+        "labelled": 1183,
+        "illicit": 81
+      },
+      "40": {
+        "labelled": 1211,
+        "illicit": 112
+      },
+      "41": {
+        "labelled": 1132,
+        "illicit": 116
+      },
+      "42": {
+        "labelled": 2154,
+        "illicit": 239
+      },
+      "43": {
+        "labelled": 1370,
+        "illicit": 24
+      },
+      "44": {
+        "labelled": 1591,
+        "illicit": 24
+      },
+      "45": {
+        "labelled": 1221,
+        "illicit": 5
+      },
+      "46": {
+        "labelled": 712,
+        "illicit": 2
+      },
+      "47": {
+        "labelled": 846,
+        "illicit": 22
+      },
+      "48": {
+        "labelled": 471,
+        "illicit": 36
+      },
+      "49": {
+        "labelled": 476,
+        "illicit": 56
+      }
+    },
+    "by_period": {
+      "steps_35_42": {
+        "labelled": 9983,
+        "illicit": 914
+      },
+      "steps_43_49": {
+        "labelled": 6687,
+        "illicit": 169
+      }
+    }
+  },
+  "selected_on_validation": {
+    "baseline": "A/gradient_boosting",
+    "graph_features": "B/gradient_boosting"
+  },
+  "models": {
+    "dummy": {
+      "runs": 1,
+      "average_precision": {
+        "mean": 0.064967,
+        "ci95": [
+          0.061368,
+          0.068626
+        ]
+      },
+      "by_period": {
+        "steps_35_42": 0.091556,
+        "steps_43_49": 0.025273
+      },
+      "by_step": {
+        "35": 0.13572,
+        "36": 0.019321,
+        "37": 0.080321,
+        "38": 0.146825,
+        "39": 0.06847,
+        "40": 0.092486,
+        "41": 0.102473,
+        "42": 0.110956,
+        "43": 0.017518,
+        "44": 0.015085,
+        "45": 0.004095,
+        "46": 0.002809,
+        "47": 0.026005,
+        "48": 0.076433,
+        "49": 0.117647
+      },
+      "with_parent": 0.071587,
+      "without_parent": 0.052613
+    },
+    "A/logistic_regression": {
+      "runs": 1,
+      "average_precision": {
+        "mean": 0.552965,
+        "ci95": [
+          0.519383,
+          0.589707
+        ],
+        "std": null
+      },
+      "by_period": {
+        "steps_35_42": 0.70203,
+        "steps_43_49": 0.015803
+      },
+      "by_step": {
+        "35": 0.85549,
+        "36": 0.675056,
+        "37": 0.433314,
+        "38": 0.827105,
+        "39": 0.667602,
+        "40": 0.438422,
+        "41": 0.810395,
+        "42": 0.773691,
+        "43": 0.013013,
+        "44": 0.013379,
+        "45": 0.003131,
+        "46": 0.08526,
+        "47": 0.017444,
+        "48": 0.056881,
+        "49": 0.074536
+      },
+      "with_parent": 0.65609,
+      "without_parent": 0.280864,
+      "roc_auc": {
+        "mean": 0.780517,
+        "std": null
+      },
+      "precision": {
+        "mean": 0.828221,
+        "std": null
+      },
+      "recall": {
+        "mean": 0.623269,
+        "std": null
+      },
+      "f1": {
+        "mean": 0.711275,
+        "std": null
+      },
+      "confusion_mean": {
+        "tp": 675.0,
+        "fp": 140.0,
+        "fn": 408.0,
+        "tn": 15447.0
+      },
+      "recall_by_period": {
+        "steps_35_42": 0.738512,
+        "steps_43_49": 0.0
+      },
+      "validation_average_precision": 0.649192
+    },
+    "A/random_forest": {
+      "runs": 10,
+      "average_precision": {
+        "mean": 0.605903,
+        "ci95": [
+          0.575725,
+          0.637078
+        ],
+        "std": 0.01
+      },
+      "by_period": {
+        "steps_35_42": 0.770723,
+        "steps_43_49": 0.023436
+      },
+      "by_step": {
+        "35": 0.92282,
+        "36": 0.888849,
+        "37": 0.617186,
+        "38": 0.898057,
+        "39": 0.690286,
+        "40": 0.458093,
+        "41": 0.8029,
+        "42": 0.758129,
+        "43": 0.025909,
+        "44": 0.028668,
+        "45": 0.004893,
+        "46": 0.003924,
+        "47": 0.024678,
+        "48": 0.062275,
+        "49": 0.123032
+      },
+      "with_parent": 0.698873,
+      "without_parent": 0.347625,
+      "roc_auc": {
+        "mean": 0.858486,
+        "std": 0.001728
+      },
+      "precision": {
+        "mean": 0.83409,
+        "std": 0.004778
+      },
+      "recall": {
+        "mean": 0.474054,
+        "std": 0.019123
+      },
+      "f1": {
+        "mean": 0.604292,
+        "std": 0.01475
+      },
+      "confusion_mean": {
+        "tp": 513.4,
+        "fp": 102.2,
+        "fn": 569.6,
+        "tn": 15484.8
+      },
+      "recall_by_period": {
+        "steps_35_42": 0.561707,
+        "steps_43_49": 0.0
+      },
+      "validation_average_precision": 0.683068
+    },
+    "A/gradient_boosting": {
+      "runs": 10,
+      "average_precision": {
+        "mean": 0.619989,
+        "ci95": [
+          0.59112,
+          0.648899
+        ],
+        "std": 0.00931
+      },
+      "by_period": {
+        "steps_35_42": 0.773001,
+        "steps_43_49": 0.023655
+      },
+      "by_step": {
+        "35": 0.92602,
+        "36": 0.896127,
+        "37": 0.654158,
+        "38": 0.897709,
+        "39": 0.674198,
+        "40": 0.456841,
+        "41": 0.811667,
+        "42": 0.76287,
+        "43": 0.023102,
+        "44": 0.024709,
+        "45": 0.005453,
+        "46": 0.004466,
+        "47": 0.0258,
+        "48": 0.066207,
+        "49": 0.111425
+      },
+      "with_parent": 0.717765,
+      "without_parent": 0.350854,
+      "roc_auc": {
+        "mean": 0.862229,
+        "std": 0.002382
+      },
+      "precision": {
+        "mean": 0.928702,
+        "std": 0.026565
+      },
+      "recall": {
+        "mean": 0.215512,
+        "std": 0.080018
+      },
+      "f1": {
+        "mean": 0.342624,
+        "std": 0.092404
+      },
+      "confusion_mean": {
+        "tp": 233.4,
+        "fp": 20.6,
+        "fn": 849.6,
+        "tn": 15566.4
+      },
+      "recall_by_period": {
+        "steps_35_42": 0.255361,
+        "steps_43_49": 0.0
+      },
+      "validation_average_precision": 0.687849
+    },
+    "B/logistic_regression": {
+      "runs": 1,
+      "average_precision": {
+        "mean": 0.607395,
+        "ci95": [
+          0.578126,
+          0.637595
+        ],
+        "std": null
+      },
+      "by_period": {
+        "steps_35_42": 0.750811,
+        "steps_43_49": 0.01638
+      },
+      "by_step": {
+        "35": 0.88305,
+        "36": 0.796727,
+        "37": 0.466735,
+        "38": 0.851386,
+        "39": 0.598308,
+        "40": 0.590771,
+        "41": 0.798931,
+        "42": 0.775549,
+        "43": 0.015403,
+        "44": 0.016103,
+        "45": 0.003247,
+        "46": 0.085306,
+        "47": 0.017655,
+        "48": 0.064537,
+        "49": 0.072842
+      },
+      "with_parent": 0.727984,
+      "without_parent": 0.268222,
+      "roc_auc": {
+        "mean": 0.797727,
+        "std": null
+      },
+      "precision": {
+        "mean": 0.310375,
+        "std": null
+      },
+      "recall": {
+        "mean": 0.665743,
+        "std": null
+      },
+      "f1": {
+        "mean": 0.423371,
+        "std": null
+      },
+      "confusion_mean": {
+        "tp": 721.0,
+        "fp": 1602.0,
+        "fn": 362.0,
+        "tn": 13985.0
+      },
+      "recall_by_period": {
+        "steps_35_42": 0.784464,
+        "steps_43_49": 0.023669
+      },
+      "validation_average_precision": 0.738692
+    },
+    "B/random_forest": {
+      "runs": 10,
+      "average_precision": {
+        "mean": 0.538057,
+        "ci95": [
+          0.506203,
+          0.570215
+        ],
+        "std": 0.005295
+      },
+      "by_period": {
+        "steps_35_42": 0.697634,
+        "steps_43_49": 0.027236
+      },
+      "by_step": {
+        "35": 0.931924,
+        "36": 0.665876,
+        "37": 0.588021,
+        "38": 0.68569,
+        "39": 0.527456,
+        "40": 0.541761,
+        "41": 0.504031,
+        "42": 0.794597,
+        "43": 0.031259,
+        "44": 0.031243,
+        "45": 0.009355,
+        "46": 0.129525,
+        "47": 0.023338,
+        "48": 0.071027,
+        "49": 0.14563
+      },
+      "with_parent": 0.625826,
+      "without_parent": 0.322649,
+      "roc_auc": {
+        "mean": 0.846733,
+        "std": 0.004114
+      },
+      "precision": {
+        "mean": 0.726216,
+        "std": 0.040608
+      },
+      "recall": {
+        "mean": 0.508126,
+        "std": 0.012204
+      },
+      "f1": {
+        "mean": 0.597068,
+        "std": 0.006463
+      },
+      "confusion_mean": {
+        "tp": 550.3,
+        "fp": 210.6,
+        "fn": 532.7,
+        "tn": 15376.4
+      },
+      "recall_by_period": {
+        "steps_35_42": 0.599125,
+        "steps_43_49": 0.015976
+      },
+      "validation_average_precision": 0.716135
+    },
+    "B/gradient_boosting": {
+      "runs": 10,
+      "average_precision": {
+        "mean": 0.52753,
+        "ci95": [
+          0.496506,
+          0.558145
+        ],
+        "std": 0.0
+      },
+      "by_period": {
+        "steps_35_42": 0.661683,
+        "steps_43_49": 0.040397
+      },
+      "by_step": {
+        "35": 0.887015,
+        "36": 0.630016,
+        "37": 0.659712,
+        "38": 0.663246,
+        "39": 0.570938,
+        "40": 0.461219,
+        "41": 0.386536,
+        "42": 0.78327,
+        "43": 0.041902,
+        "44": 0.041907,
+        "45": 0.006891,
+        "46": 0.014089,
+        "47": 0.028776,
+        "48": 0.136325,
+        "49": 0.152693
+      },
+      "with_parent": 0.628713,
+      "without_parent": 0.305911,
+      "roc_auc": {
+        "mean": 0.86777,
+        "std": 0.0
+      },
+      "precision": {
+        "mean": 0.564293,
+        "std": 0.0
+      },
+      "recall": {
+        "mean": 0.490305,
+        "std": 0.0
+      },
+      "f1": {
+        "mean": 0.524704,
+        "std": 0.0
+      },
+      "confusion_mean": {
+        "tp": 531.0,
+        "fp": 410.0,
+        "fn": 552.0,
+        "tn": 15177.0
+      },
+      "recall_by_period": {
+        "steps_35_42": 0.575492,
+        "steps_43_49": 0.029586
+      },
+      "validation_average_precision": 0.801208
+    },
+    "B2/logistic_regression": {
+      "runs": 1,
+      "average_precision": {
+        "mean": 0.616604,
+        "ci95": [
+          0.587258,
+          0.647129
+        ],
+        "std": null
+      },
+      "by_period": {
+        "steps_35_42": 0.757846,
+        "steps_43_49": 0.016362
+      },
+      "by_step": {
+        "35": 0.901386,
+        "36": 0.705397,
+        "37": 0.542815,
+        "38": 0.85683,
+        "39": 0.667905,
+        "40": 0.586285,
+        "41": 0.822153,
+        "42": 0.786851,
+        "43": 0.016178,
+        "44": 0.011791,
+        "45": 0.003228,
+        "46": 0.102347,
+        "47": 0.017966,
+        "48": 0.062921,
+        "49": 0.073835
+      },
+      "with_parent": 0.734141,
+      "without_parent": 0.313043,
+      "roc_auc": {
+        "mean": 0.796079,
+        "std": null
+      },
+      "precision": {
+        "mean": 0.76989,
+        "std": null
+      },
+      "recall": {
+        "mean": 0.580794,
+        "std": null
+      },
+      "f1": {
+        "mean": 0.662105,
+        "std": null
+      },
+      "confusion_mean": {
+        "tp": 629.0,
+        "fp": 188.0,
+        "fn": 454.0,
+        "tn": 15399.0
+      },
+      "recall_by_period": {
+        "steps_35_42": 0.688184,
+        "steps_43_49": 0.0
+      },
+      "validation_average_precision": 0.714372
+    },
+    "B2/random_forest": {
+      "runs": 10,
+      "average_precision": {
+        "mean": 0.545802,
+        "ci95": [
+          0.513857,
+          0.578186
+        ],
+        "std": 0.00415
+      },
+      "by_period": {
+        "steps_35_42": 0.69959,
+        "steps_43_49": 0.041674
+      },
+      "by_step": {
+        "35": 0.924457,
+        "36": 0.665909,
+        "37": 0.603635,
+        "38": 0.710586,
+        "39": 0.406004,
+        "40": 0.556063,
+        "41": 0.559849,
+        "42": 0.782874,
+        "43": 0.044468,
+        "44": 0.034604,
+        "45": 0.0082,
+        "46": 0.170611,
+        "47": 0.026717,
+        "48": 0.153519,
+        "49": 0.230982
+      },
+      "with_parent": 0.625962,
+      "without_parent": 0.325084,
+      "roc_auc": {
+        "mean": 0.872364,
+        "std": 0.00527
+      },
+      "precision": {
+        "mean": 0.757628,
+        "std": 0.028749
+      },
+      "recall": {
+        "mean": 0.493629,
+        "std": 0.011616
+      },
+      "f1": {
+        "mean": 0.5973,
+        "std": 0.002796
+      },
+      "confusion_mean": {
+        "tp": 534.6,
+        "fp": 172.5,
+        "fn": 548.4,
+        "tn": 15414.5
+      },
+      "recall_by_period": {
+        "steps_35_42": 0.580416,
+        "steps_43_49": 0.02426
+      },
+      "validation_average_precision": 0.713505
+    },
+    "B2/gradient_boosting": {
+      "runs": 10,
+      "average_precision": {
+        "mean": 0.569375,
+        "ci95": [
+          0.53944,
+          0.59915
+        ],
+        "std": 0.004547
+      },
+      "by_period": {
+        "steps_35_42": 0.695462,
+        "steps_43_49": 0.055953
+      },
+      "by_step": {
+        "35": 0.91924,
+        "36": 0.629516,
+        "37": 0.669311,
+        "38": 0.651641,
+        "39": 0.407809,
+        "40": 0.572148,
+        "41": 0.523732,
+        "42": 0.802808,
+        "43": 0.055812,
+        "44": 0.032393,
+        "45": 0.008038,
+        "46": 0.018024,
+        "47": 0.04152,
+        "48": 0.183208,
+        "49": 0.220669
+      },
+      "with_parent": 0.65023,
+      "without_parent": 0.338261,
+      "roc_auc": {
+        "mean": 0.873582,
+        "std": 0.00233
+      },
+      "precision": {
+        "mean": 0.772075,
+        "std": 0.037324
+      },
+      "recall": {
+        "mean": 0.48855,
+        "std": 0.012746
+      },
+      "f1": {
+        "mean": 0.597717,
+        "std": 0.003375
+      },
+      "confusion_mean": {
+        "tp": 529.1,
+        "fp": 158.5,
+        "fn": 553.9,
+        "tn": 15428.5
+      },
+      "recall_by_period": {
+        "steps_35_42": 0.576368,
+        "steps_43_49": 0.013609
+      },
+      "validation_average_precision": 0.748526
+    },
+    "C/graphsage": {
+      "runs": 10,
+      "average_precision": {
+        "mean": 0.583704,
+        "ci95": [
+          0.55259,
+          0.616201
+        ],
+        "std": 0.012738
+      },
+      "by_period": {
+        "steps_35_42": 0.743126,
+        "steps_43_49": 0.027182
+      },
+      "by_step": {
+        "35": 0.914279,
+        "36": 0.717565,
+        "37": 0.593643,
+        "38": 0.838304,
+        "39": 0.579581,
+        "40": 0.546553,
+        "41": 0.778096,
+        "42": 0.80511,
+        "43": 0.024159,
+        "44": 0.018124,
+        "45": 0.006626,
+        "46": 0.033382,
+        "47": 0.02335,
+        "48": 0.1174,
+        "49": 0.136917
+      },
+      "with_parent": 0.680472,
+      "without_parent": 0.317016,
+      "roc_auc": {
+        "mean": 0.87885,
+        "std": 0.005273
+      },
+      "precision": {
+        "mean": 0.281559,
+        "std": 0.031538
+      },
+      "recall": {
+        "mean": 0.717821,
+        "std": 0.017428
+      },
+      "f1": {
+        "mean": 0.403136,
+        "std": 0.031633
+      },
+      "confusion_mean": {
+        "tp": 777.4,
+        "fp": 2025.9,
+        "fn": 305.6,
+        "tn": 13561.1
+      },
+      "recall_by_period": {
+        "steps_35_42": 0.845295,
+        "steps_43_49": 0.028402
+      },
+      "validation_average_precision": 0.829555
+    },
+    "C0/no_edges": {
+      "runs": 10,
+      "average_precision": {
+        "mean": 0.537965,
+        "ci95": [
+          0.506352,
+          0.572508
+        ],
+        "std": 0.023309
+      },
+      "by_period": {
+        "steps_35_42": 0.710716,
+        "steps_43_49": 0.021682
+      },
+      "by_step": {
+        "35": 0.896703,
+        "36": 0.76957,
+        "37": 0.534241,
+        "38": 0.873161,
+        "39": 0.64685,
+        "40": 0.420116,
+        "41": 0.749812,
+        "42": 0.7659,
+        "43": 0.01863,
+        "44": 0.015219,
+        "45": 0.004753,
+        "46": 0.004969,
+        "47": 0.022238,
+        "48": 0.079043,
+        "49": 0.103652
+      },
+      "with_parent": 0.628193,
+      "without_parent": 0.304979,
+      "roc_auc": {
+        "mean": 0.84317,
+        "std": 0.023778
+      },
+      "precision": {
+        "mean": 0.478494,
+        "std": 0.252533
+      },
+      "recall": {
+        "mean": 0.644783,
+        "std": 0.078444
+      },
+      "f1": {
+        "mean": 0.496945,
+        "std": 0.161324
+      },
+      "confusion_mean": {
+        "tp": 698.3,
+        "fp": 1492.5,
+        "fn": 384.7,
+        "tn": 14094.5
+      },
+      "recall_by_period": {
+        "steps_35_42": 0.760613,
+        "steps_43_49": 0.018343
+      },
+      "validation_average_precision": 0.729978
+    },
+    "Cx/shuffled_edges": {
+      "runs": 10,
+      "average_precision": {
+        "mean": 0.553998,
+        "ci95": [
+          0.520504,
+          0.589331
+        ],
+        "std": 0.010927
+      },
+      "by_period": {
+        "steps_35_42": 0.713452,
+        "steps_43_49": 0.02397
+      },
+      "by_step": {
+        "35": 0.874603,
+        "36": 0.727939,
+        "37": 0.53031,
+        "38": 0.861272,
+        "39": 0.624891,
+        "40": 0.452458,
+        "41": 0.815301,
+        "42": 0.773379,
+        "43": 0.018183,
+        "44": 0.014863,
+        "45": 0.007551,
+        "46": 0.008945,
+        "47": 0.022738,
+        "48": 0.107654,
+        "49": 0.134898
+      },
+      "with_parent": 0.643662,
+      "without_parent": 0.311364,
+      "roc_auc": {
+        "mean": 0.860952,
+        "std": 0.006014
+      },
+      "precision": {
+        "mean": 0.391876,
+        "std": 0.16625
+      },
+      "recall": {
+        "mean": 0.674977,
+        "std": 0.060138
+      },
+      "f1": {
+        "mean": 0.467437,
+        "std": 0.130961
+      },
+      "confusion_mean": {
+        "tp": 731.0,
+        "fp": 1666.7,
+        "fn": 352.0,
+        "tn": 13920.3
+      },
+      "recall_by_period": {
+        "steps_35_42": 0.797155,
+        "steps_43_49": 0.014201
+      },
+      "validation_average_precision": 0.715965
+    },
+    "L/random_forest": {
+      "runs": 10,
+      "average_precision": {
+        "mean": 0.772578,
+        "ci95": [
+          0.750275,
+          0.795459
+        ],
+        "std": 0.001446
+      },
+      "by_period": {
+        "steps_35_42": 0.904456,
+        "steps_43_49": 0.026697
+      },
+      "by_step": {
+        "35": 0.984569,
+        "36": 0.966763,
+        "37": 0.791614,
+        "38": 0.946887,
+        "39": 0.943079,
+        "40": 0.745825,
+        "41": 0.961579,
+        "42": 0.87606,
+        "43": 0.041884,
+        "44": 0.020385,
+        "45": 0.006786,
+        "46": 0.047765,
+        "47": 0.034019,
+        "48": 0.104345,
+        "49": 0.159235
+      },
+      "with_parent": 0.898604,
+      "without_parent": 0.424257,
+      "roc_auc": {
+        "mean": 0.904822,
+        "std": 0.00422
+      },
+      "precision": {
+        "mean": 0.750887,
+        "std": 0.041627
+      },
+      "recall": {
+        "mean": 0.724561,
+        "std": 0.002889
+      },
+      "f1": {
+        "mean": 0.736929,
+        "std": 0.019383
+      },
+      "confusion_mean": {
+        "tp": 784.7,
+        "fp": 263.4,
+        "fn": 298.3,
+        "tn": 15323.6
+      },
+      "recall_by_period": {
+        "steps_35_42": 0.857002,
+        "steps_43_49": 0.008284
+      },
+      "validation_average_precision": 0.979779
+    },
+    "L/gradient_boosting": {
+      "runs": 10,
+      "average_precision": {
+        "mean": 0.773181,
+        "ci95": [
+          0.751716,
+          0.796392
+        ],
+        "std": 0.002001
+      },
+      "by_period": {
+        "steps_35_42": 0.904505,
+        "steps_43_49": 0.030955
+      },
+      "by_step": {
+        "35": 0.982871,
+        "36": 0.970105,
+        "37": 0.783505,
+        "38": 0.943312,
+        "39": 0.919359,
+        "40": 0.771937,
+        "41": 0.957571,
+        "42": 0.883861,
+        "43": 0.043355,
+        "44": 0.028732,
+        "45": 0.007926,
+        "46": 0.1359,
+        "47": 0.034534,
+        "48": 0.147601,
+        "49": 0.185314
+      },
+      "with_parent": 0.895584,
+      "without_parent": 0.428948,
+      "roc_auc": {
+        "mean": 0.912699,
+        "std": 0.004437
+      },
+      "precision": {
+        "mean": 0.730994,
+        "std": 0.039706
+      },
+      "recall": {
+        "mean": 0.722438,
+        "std": 0.006474
+      },
+      "f1": {
+        "mean": 0.726066,
+        "std": 0.015803
+      },
+      "confusion_mean": {
+        "tp": 782.4,
+        "fp": 291.0,
+        "fn": 300.6,
+        "tn": 15296.0
+      },
+      "recall_by_period": {
+        "steps_35_42": 0.852845,
+        "steps_43_49": 0.01716
+      },
+      "validation_average_precision": 0.974824
+    }
+  },
+  "comparisons": {
+    "graph_features_vs_baseline": {
+      "first": "B/gradient_boosting",
+      "second": "A/gradient_boosting",
+      "ap_difference": -0.092458,
+      "ci95": [
+        -0.115778,
+        -0.068082
+      ],
+      "smallest_difference_leaving_one_step_out": -0.114224,
+      "reliable_gain": false
+    },
+    "supplied_parent_statistics_vs_baseline": {
+      "first": "B2/gradient_boosting",
+      "second": "A/gradient_boosting",
+      "ap_difference": -0.050614,
+      "ci95": [
+        -0.073708,
+        -0.028562
+      ],
+      "smallest_difference_leaving_one_step_out": -0.075331,
+      "reliable_gain": false
+    },
+    "gnn_vs_baseline": {
+      "first": "C/graphsage",
+      "second": "A/gradient_boosting",
+      "ap_difference": -0.036285,
+      "ci95": [
+        -0.054968,
+        -0.016339
+      ],
+      "smallest_difference_leaving_one_step_out": -0.070821,
+      "reliable_gain": false
+    },
+    "gnn_vs_no_edges": {
+      "first": "C/graphsage",
+      "second": "C0/no_edges",
+      "ap_difference": 0.045739,
+      "ci95": [
+        0.031684,
+        0.059744
+      ],
+      "smallest_difference_leaving_one_step_out": 0.030032,
+      "reliable_gain": true
+    },
+    "gnn_vs_shuffled_edges": {
+      "first": "C/graphsage",
+      "second": "Cx/shuffled_edges",
+      "ap_difference": 0.029706,
+      "ci95": [
+        0.016319,
+        0.043814
+      ],
+      "smallest_difference_leaving_one_step_out": 0.017371,
+      "reliable_gain": true
+    },
+    "leaky_reference_vs_baseline": {
+      "first": "L/gradient_boosting",
+      "second": "A/gradient_boosting",
+      "ap_difference": 0.153192,
+      "ci95": [
+        0.133171,
+        0.173085
+      ],
+      "smallest_difference_leaving_one_step_out": 0.136531,
+      "reliable_gain": true
+    },
+    "graph_features_logistic_regression": {
+      "first": "B/logistic_regression",
+      "second": "A/logistic_regression",
+      "ap_difference": 0.05443,
+      "ci95": [
+        0.033817,
+        0.072705
+      ],
+      "smallest_difference_leaving_one_step_out": 0.034384,
+      "reliable_gain": true
+    },
+    "graph_features_random_forest": {
+      "first": "B/random_forest",
+      "second": "A/random_forest",
+      "ap_difference": -0.067846,
+      "ci95": [
+        -0.087686,
+        -0.04759
+      ],
+      "smallest_difference_leaving_one_step_out": -0.091865,
+      "reliable_gain": false
+    }
+  },
+  "errors": {
+    "illicit": 1083,
+    "missed_by_all_three": 304,
+    "caught_by_all_three": 180,
+    "only_caught_by": {
+      "baseline": 0,
+      "graph_features": 10,
+      "gnn": 236
+    },
+    "missed_by_all_by_period": {
+      "steps_35_42": 145,
+      "steps_43_49": 159
+    }
+  }
+}

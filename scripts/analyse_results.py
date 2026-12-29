@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import tomllib
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -72,9 +73,11 @@ def main() -> None:
 
     models, boot = {}, {}
     for name, runs in scores.items():
-        boot[name] = np.mean(
-            [metrics.weighted_average_precision(positive, s, weights) for s in runs], axis=0
-        )
+        with ThreadPoolExecutor(4) as pool:
+            samples = pool.map(
+                lambda s: metrics.weighted_average_precision(positive, s, weights), runs
+            )
+            boot[name] = np.mean(list(samples), axis=0)
         models[name] = {
             "runs": len(runs),
             "average_precision": {

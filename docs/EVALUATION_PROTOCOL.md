@@ -1,0 +1,85 @@
+# Evaluation protocol
+
+Preliminary. It assumes Elliptic and will be frozen before any model is scored on the test period. Later changes must be logged in `DECISIONS.md`.
+
+## Prediction setting
+
+Score each transaction when it occurs, using only information available at that moment. In the graph, a transaction can see the transactions it spends from (parents) but not those that later spend its outputs (children).
+
+## Splits
+
+| Set | Time steps | Use |
+|---|---|---|
+| Train | 1-29 | Fit models and preprocessing |
+| Validation | 30-34 | Tune, stop early and choose thresholds |
+| Test | 35-49 | Final scoring only |
+
+- The train/test boundary matches the original paper (first 34 steps, last 15 steps).
+- Models are not refitted on validation data before testing, so thresholds stay valid.
+- Random splits are not used for any headline result.
+- Unknown-label transactions are never counted in losses or metrics. They may provide context as graph neighbours.
+
+If IEEE-CIS is used instead, split by `TransactionDT`, leave a gap between sets for late labels, and report unseen entities separately.
+
+## Leakage risks and controls
+
+| Source | How it leaks | Control |
+|---|---|---|
+| Feature engineering | Released columns summarise activity after the transaction | Exclude f23-f94 and f131-f166 |
+| Feature engineering | Scalers or selection fitted on all data | Fit on training steps only |
+| Graph construction | Test nodes and edges visible while training | Train on the graph of training steps only |
+| Graph construction | Child edges reveal what happened to the funds | Pass messages from parent to child only |
+| Graph features | Degree or centrality computed on the full graph | Compute from parents and earlier steps only |
+| Neighbour labels | A neighbour's label may not be known yet | Do not use labels as features |
+| Cross-split relations | The same address appears in training and test | Cannot be removed with Elliptic alone; report as a limitation |
+| Batch statistics | Batch normalisation mixes periods | Freeze statistics at training values |
+| Repeated testing | Choosing models by test score | Validation decides; test is scored once per frozen configuration |
+
+Elliptic has no edges between time steps, so a temporal split creates no cross-split edges. Phase 01 must confirm this with a test. The released normalisation also used whole-dataset statistics, which we cannot undo and will disclose.
+
+## Class imbalance
+
+- Keep the natural class ratio in validation and test.
+- Handle imbalance through class weights, tuned on validation. Any resampling is limited to training data.
+- Always report the positive rate next to PR-AUC, because it is the score of a random ranking.
+- Accuracy is not reported as a headline metric.
+
+## Metrics
+
+| Metric | Role |
+|---|---|
+| PR-AUC (average precision), illicit class | **Primary** |
+| ROC-AUC | Secondary; can look strong under imbalance |
+| Precision, recall, F1 for the illicit class | At the threshold that maximises validation F1 |
+| Confusion matrix | At the same threshold, as counts |
+| PR-AUC and F1 by time step | Shows change over time |
+
+Results are reported for the full test period and separately for steps 35-42 and 43-49, because a dark market closed at step 43. Steps with few illicit transactions are shown with their counts and not interpreted alone.
+
+## Fair comparison
+
+- Same splits, labelled rows and metric code for every model.
+- Same number of tuning trials per model family, set before tuning; search spaces are published.
+- The tree model chosen for A is also used for B.
+- Record training time and parameter counts.
+- Include the no-edge control, plus a shuffled-edge control for the GNN.
+
+## Uncertainty and decision rule
+
+- Run every stochastic model with 10 fixed seeds: 0-9. Report mean and standard deviation.
+- Estimate a 95% interval for the paired PR-AUC difference with a bootstrap over test transactions within each time step.
+- Seeds measure training noise and the bootstrap measures sampling noise. Neither covers new kinds of future crime.
+
+We will say relational information helps only if:
+
+1. the 95% interval for the PR-AUC gain over the best arm A model is above zero;
+2. the gain is not driven by one time step; and
+3. for GNNs, the real graph also beats the no-edge and shuffled-edge controls.
+
+Otherwise we report that no reliable improvement was found.
+
+## Reproducibility
+
+- Fix seeds for Python, NumPy, scikit-learn and PyTorch, and turn on deterministic operations where available. GPU results may still differ slightly.
+- Save the configuration, Git commit, package versions and data checksum with every run.
+- Lock dependency versions when the ML packages are added.

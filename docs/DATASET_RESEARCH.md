@@ -1,0 +1,102 @@
+# Dataset research
+
+Checked on 2026-12-29. No dataset was downloaded; facts come from publisher pages, papers and official repositories. Items marked **unverified** could not be confirmed from a primary source.
+
+## Recommendation
+
+- **Primary: Elliptic Bitcoin dataset**, using only the features its publisher has not flagged as containing future information.
+- **Fallback: IEEE-CIS Fraud Detection**, with a graph built from shared card, address and email attributes.
+
+Elliptic is the only candidate that combines real data, a native graph, usable time order, a clear licence and a working official download.
+
+## Comparison
+
+| | Elliptic | Elliptic++ | DGraph-Fin | IEEE-CIS | PaySim |
+|---|---|---|---|---|---|
+| Real data | Yes | Yes | Yes | Yes | No, simulated |
+| Official download | Kaggle, 697 MB | Google Drive | **Host does not resolve** | Kaggle, after joining the competition | Kaggle, 494 MB |
+| Licence | CC BY-NC-ND 4.0 | None stated in the repository | Agreement required; full text not reachable | Non-commercial (**unverified**, second-hand) | CC BY-SA 4.0 |
+| Native graph | Transaction to transaction | Transactions and wallets | User to emergency contact | No, must be built | Sender to recipient |
+| Size | 203,769 nodes, 234,355 edges | Same, plus 822,942 wallets | 3,700,550 nodes, 4,300,999 edges | 590,540 labelled rows | About 6.36 million rows |
+| Positive labels | 4,545 illicit | 4,545 transactions, 14,266 wallets | 15,509 fraudsters | About 3.5% | 8,213, about 0.13% |
+| Positive share of labelled data | 9.8% | 9.8% (transactions) | 1.3% | 3.5% | 0.13% |
+| Unlabelled | 157,205 nodes | 157,205 transactions | 2,474,949 background nodes | Competition test set | None |
+| Time | 49 steps, about two weeks apart | Same 49 steps | Edge timestamps; no label dates documented | Seconds from a reference time | 744 hourly steps |
+| Leakage-safe evaluation | Yes, on a feature subset | Weak without rebuilding features | Weak | Possible, but labels follow entity links | Possible, but tests the simulator |
+| Fits this machine | Yes | Yes for transactions; wallets need care | Probably, with sampling on the GPU | Yes for tabular; graph needs edge limits | Yes, with care |
+
+Hardware rows are estimates from the published sizes, not measurements. For example, Elliptic's 166 features take about 135 MB as 32-bit floats.
+
+## Elliptic (primary)
+
+**Labels.** Transactions are labelled by whether the entity that created them is licit or illicit. Illicit covers scams, malware, terrorist organisations, ransomware and Ponzi schemes [1]. This is closer to anti-money-laundering than to payment-card fraud, and the write-up must say so. The labels come from Elliptic's own investigators and heuristics, so they are not independently verified.
+
+**Time.** Each step is a separate connected component, and no edges cross steps [1]. A temporal split therefore cuts no edges.
+
+### Known feature leakage
+
+On 9 December 2026 Elliptic updated its Kaggle page to say that two feature groups contain information from after the transaction [1]. It also says that its own 2019 paper is affected, that results on all 166 features should be treated as an upper bound, and that the temporal split should be kept.
+
+| Columns | Count | Content | Use here |
+|---|---|---|---|
+| f1 | 1 | Time step | Splitting only |
+| f2-f22 | 21 | Transaction's own properties | **Tabular features** |
+| f23-f94 | 72 | Address history up to 2019 | Excluded: uses the future |
+| f95-f130 | 36 | Aggregates over parent transactions | **Graph-derived features** |
+| f131-f166 | 36 | Aggregates over child transactions | Excluded: uses the future |
+
+This separates the research arms cleanly: f2-f22 describe a transaction alone, while f95-f130 already carry relational information. Many published "tabular" baselines use all 166 columns, so they mix the two.
+
+### Remaining risks
+
+- **Normalisation.** The released values were normalised with statistics from the whole dataset, according to [5] citing Šafář et al. [4]. This cannot be undone from the release alone.
+- **Parent aggregates.** The publisher does not flag f95-f130, but Phase 01 should check them where possible.
+- **Shared addresses.** About 26.6% of test transactions under the temporal split share an input address with a labelled training transaction [6]. Elliptic does not publish addresses, so this cannot be controlled with Elliptic alone.
+- **Distribution shift.** A dark market closed at step 43, and all methods in the original paper did poorly afterwards [2].
+- **Small tabular feature set.** 21 features may give low absolute scores. That is acceptable, because the comparison is the goal.
+
+I could not open the full text of Šafář et al. [4] (the conference site refused automated access). Claims about it come from the publisher's notice and from papers that cite it. **It should be read in full in Phase 01.**
+
+### What earlier work suggests
+
+These are other authors' results, not GraphGuard's:
+
+- The 2019 paper reported random forest ahead of its graph convolutional networks on illicit-class F1 [2].
+- A 2026 preprint found random forest (F1 0.821) ahead of its best GNN (0.689) when test-period graph structure was withheld from training. Shuffled edges also beat real ones [3]. It used the original features, including the leaky ones, so it does not settle the question.
+- On Elliptic++ wallets, removing leakage cut random forest F1 from 0.846 to 0.291 [5].
+
+A negative or null result for graph methods is therefore plausible, and would be a valid finding.
+
+## IEEE-CIS (fallback)
+
+**For:** real e-commerce card transactions from Vesta, time-ordered, with a rich feature set.
+
+**Against:**
+- It has no native graph. Any graph depends on our choice of linking attributes.
+- **Its labels follow entity links.** A Vesta representative said on the competition forum that once a chargeback is reported, later transactions linked by user account, email or billing address are also marked as fraud [7]. A graph built on those attributes would partly rediscover the labelling rule, which biases the comparison towards graph methods.
+- Transactions are treated as legitimate only after 120 days without a report [7], so labels near the end of the period may be incomplete.
+- The meaning of many features is hidden.
+
+If it is used, the evaluation must also report results for entities not seen in training.
+
+## Not selected
+
+- **Elliptic++.** Shares Elliptic's leaky features and adds wallet features computed over each address's full history [5]. The GitHub repository states no licence [8]. Its address links could later support a check for shared addresses, if the licence question is settled.
+- **DGraph-Fin.** The strongest alternative on paper: real loan-default fraud and a native graph [9]. On the check date `dgraph.xinye.com` returned "non-existent domain" from three DNS resolvers, including Cloudflare and Google. The official loader still points there [10]. Third-party mirrors exist without clear terms. The original paper also uses a random 70/15/15 split and documents no label dates, so a temporal split would be weak. Reconsider if the official source returns.
+- **PaySim.** Simulated, so results would describe the simulator's fraud rules rather than real behaviour. The publisher also says the four balance columns must not be used for fraud detection [11].
+
+## Sources
+
+1. Elliptic Data Set, Kaggle, including "Known issues (updated 9 Dec 2026)": https://www.kaggle.com/datasets/ellipticco/elliptic-data-set
+2. Weber et al. (2019): https://arxiv.org/abs/1908.02591
+3. Maganti (2026), preprint: https://arxiv.org/abs/2604.19514
+4. Šafář et al. (2026), "The enemy of reproducibility is opacity": https://doi.org/10.1016/j.fsidi.2026.302124 (full text not read)
+5. Liang, Trimborn and van Giersbergen (2026), preprint: https://arxiv.org/abs/2611.04000
+6. Uddin (2026), preprint: https://arxiv.org/abs/2611.29744
+7. Vesta forum reply on labelling, as quoted in search results: https://www.kaggle.com/c/ieee-fraud-detection/discussion/101203
+8. Elliptic++ repository: https://github.com/git-disl/EllipticPlusPlus
+9. Huang et al. (2022), DGraph: https://arxiv.org/abs/2207.03579
+10. PyTorch Geometric DGraphFin loader: https://github.com/pyg-team/pytorch_geometric/blob/master/torch_geometric/datasets/dgraph.py
+11. PaySim, Kaggle: https://www.kaggle.com/datasets/ealaxi/paysim1
+
+IEEE-CIS row count and fraud rate come from papers that use the dataset, such as https://arxiv.org/abs/2208.14417 for the 3.5% rate. The non-commercial term is quoted by a third party (https://github.com/SmartMobileHouse/fraud-decision-lab/blob/main/DATA_LICENSES.md); the official rules page could not be read without a browser. PaySim's fraud count comes from https://arxiv.org/abs/2601.21789, and its exact row count was not confirmed on the publisher's page.

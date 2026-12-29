@@ -1,19 +1,21 @@
 # Decisions
 
-Status is **Accepted** (within the Phase 00 brief) or **Proposed** (needs approval).
+Status is **Accepted** or **Proposed** (needs approval).
 
 | ID | Date | Decision | Reason | Status |
 |---|---|---|---|---|
-| D-001 | 2026-12-29 | Use Elliptic as the primary dataset | Real, native graph, time-ordered, clear licence, official download works | Proposed |
-| D-002 | 2026-12-29 | Use only f2-f22 (tabular) and f95-f130 (graph-derived) in main experiments | The publisher says f23-f94 and f131-f166 contain future information | Proposed |
-| D-003 | 2026-12-29 | Use IEEE-CIS as the fallback | DGraph-Fin's official host is offline; PaySim is simulated; Elliptic++ has no stated licence | Proposed |
-| D-004 | 2026-12-29 | PR-AUC is the primary metric, with the temporal split and 10 seeds in the protocol | Suits imbalanced data and a deployment-like setting | Proposed |
+| D-001 | 2026-12-29 | Use Elliptic as the primary dataset | Real, native graph, time-ordered, clear licence, official download works | Accepted |
+| D-002 | 2026-12-29 | Baseline uses the 18 documented transaction features; parent statistics are a separate experiment | Šafář et al. could not identify f4, f8 and f16; parent statistics are already graph features. Replaces the Phase 00 proposal | Accepted |
+| D-003 | 2026-12-29 | Use IEEE-CIS as a conditional fallback, subject to licence and graph feasibility | DGraph-Fin's official host is offline; PaySim is simulated; Elliptic++ has no stated licence | Accepted |
+| D-004 | 2026-12-29 | Average precision is the primary metric; train 1-29, validation 30-34, test 35-49; 10 seeds for final experiments | Suits imbalanced data and a deployment-like setting | Accepted |
 | D-005 | 2026-12-29 | Develop on Python 3.12 | Current scikit-learn needs 3.12 or newer; PyTorch publishes Windows builds for it | Accepted |
 | D-006 | 2026-12-29 | Install only pytest and Ruff in Phase 00 | ML and GPU packages wait for dataset and architecture approval | Accepted |
 | D-007 | 2026-12-29 | Keep pip cache and temporary files in `.cache/` on D: | C: had about 0.1 GB free | Accepted |
+| D-008 | 2026-12-29 | Present the project as AML research | Elliptic labels illicit entities, not card fraud | Accepted |
+| D-009 | 2026-12-29 | MIT licence for original source code only | Datasets keep their own terms | Accepted |
+| D-010 | 2026-12-29 | Default branch is `main` | Common convention | Accepted |
+| D-011 | 2026-12-29 | Pause Phase 01 before download and installation | C: had 9.23 GB free against a 10 GB minimum, and free RAM was below 0.5 GB | Accepted |
 
 ## Open questions
 
-- Which licence should the project's own code use? None has been added.
-- Should the default branch be renamed from `master` to `main`?
 - May Elliptic++ address links be used for a shared-address check, given that no licence is stated?

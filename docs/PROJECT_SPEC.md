@@ -2,7 +2,9 @@
 
 ## Question
 
-Does relational information improve fraud detection compared with traditional tabular machine learning under realistic, leakage-safe evaluation?
+Does relational information improve illicit transaction detection compared with traditional tabular machine learning under realistic, leakage-mitigated evaluation?
+
+GraphGuard is anti-money-laundering (AML) research on Bitcoin transactions. It is not a study of payment-card fraud.
 
 A clear "no" or "only under certain conditions" is a successful outcome.
 
@@ -12,10 +14,11 @@ Final algorithm choices depend on the dataset passing the Phase 01 checks. The f
 
 | Arm | Models | Inputs | What it tests |
 |---|---|---|---|
-| A. Tabular | Logistic regression; random forest or gradient-boosted trees | f2-f22 | Baseline without relations |
-| B. Graph-enhanced | Same models as A | A + f95-f130 + structural features from earlier transactions | Value of relations as features |
-| C. GNN | GraphSAGE first; at most one more | Node features f2-f22 + parent-to-child edges | Value of learned relations |
-| C0. No-edge control | Same network as C with edges removed | f2-f22 | Separates graph value from network value |
+| A. Tabular | Logistic regression; random forest or gradient-boosted trees | 18 documented transaction features | Baseline without relations |
+| B. Graph-enhanced | Same models as A | A + our own features from the released graph, using earlier transactions only | Value of relations as features |
+| B2. Supplied aggregates | Same models as A | A + the 30 documented parent statistics | Value of the supplied graph features; reported separately because they use neighbours outside the released graph |
+| C. GNN | GraphSAGE first; at most one more | Same features as A + parent-to-child edges | Value of learned relations |
+| C0. No-edge control | Same network as C with edges removed | Same features as A | Separates graph value from network value |
 | L. Leaky reference | Same models as A | All features | Size of the inflation; never a headline result |
 
 The main contrasts are B against A, and C against both A and C0.

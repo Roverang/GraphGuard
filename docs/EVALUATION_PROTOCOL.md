@@ -1,6 +1,6 @@
 # Evaluation protocol
 
-Preliminary. It assumes Elliptic and will be frozen before any model is scored on the test period. Later changes must be logged in `DECISIONS.md`.
+The split, primary metric and seeds are approved. The experiment is leakage-mitigated, not leakage-free. The protocol assumes Elliptic and will be frozen before any model is scored on the test period. Later changes must be logged in `DECISIONS.md`.
 
 ## Prediction setting
 
@@ -25,7 +25,8 @@ If IEEE-CIS is used instead, split by `TransactionDT`, leave a gap between sets 
 
 | Source | How it leaks | Control |
 |---|---|---|
-| Feature engineering | Released columns summarise activity after the transaction | Exclude f23-f94 and f131-f166 |
+| Feature engineering | Released columns summarise activity after the transaction | Use only features allowed by `configs/elliptic_features.toml` |
+| Released values | Normalised with whole-dataset statistics | Cannot be undone; disclose as a limitation |
 | Feature engineering | Scalers or selection fitted on all data | Fit on training steps only |
 | Graph construction | Test nodes and edges visible while training | Train on the graph of training steps only |
 | Graph construction | Child edges reveal what happened to the funds | Pass messages from parent to child only |
@@ -35,24 +36,28 @@ If IEEE-CIS is used instead, split by `TransactionDT`, leave a gap between sets 
 | Batch statistics | Batch normalisation mixes periods | Freeze statistics at training values |
 | Repeated testing | Choosing models by test score | Validation decides; test is scored once per frozen configuration |
 
-Elliptic has no edges between time steps, so a temporal split creates no cross-split edges. Phase 01 must confirm this with a test. The released normalisation also used whole-dataset statistics, which we cannot undo and will disclose.
+Elliptic has no edges between time steps, so a temporal split creates no cross-split edges. Phase 01 must confirm this with a test.
 
 ## Class imbalance
 
 - Keep the natural class ratio in validation and test.
 - Handle imbalance through class weights, tuned on validation. Any resampling is limited to training data.
-- Always report the positive rate next to PR-AUC, because it is the score of a random ranking.
+- Always report the positive rate next to AP, because it is the score of a random ranking.
 - Accuracy is not reported as a headline metric.
 
 ## Metrics
 
 | Metric | Role |
 |---|---|
-| PR-AUC (average precision), illicit class | **Primary** |
+| Average precision (AP), illicit class | **Primary** |
 | ROC-AUC | Secondary; can look strong under imbalance |
 | Precision, recall, F1 for the illicit class | At the threshold that maximises validation F1 |
 | Confusion matrix | At the same threshold, as counts |
-| PR-AUC and F1 by time step | Shows change over time |
+| AP and F1 by time step | Shows change over time |
+
+### Average precision is not trapezoidal PR-AUC
+
+AP sums precision at each threshold, weighted by the increase in recall: `AP = sum((R_n - R_(n-1)) * P_n)`. It does not interpolate. Trapezoidal PR-AUC joins the points with straight lines, which can overstate performance. We report AP, name it "AP", and never label it "PR-AUC". Use `average_precision_score` in scikit-learn, not `auc(recall, precision)`. Published PR-AUC values may not be comparable.
 
 Results are reported for the full test period and separately for steps 35-42 and 43-49, because a dark market closed at step 43. Steps with few illicit transactions are shown with their counts and not interpreted alone.
 
@@ -60,19 +65,20 @@ Results are reported for the full test period and separately for steps 35-42 and
 
 - Same splits, labelled rows and metric code for every model.
 - Same number of tuning trials per model family, set before tuning; search spaces are published.
+- Test labels are never used to choose features, tune models or set thresholds.
 - The tree model chosen for A is also used for B.
 - Record training time and parameter counts.
 - Include the no-edge control, plus a shuffled-edge control for the GNN.
 
 ## Uncertainty and decision rule
 
-- Run every stochastic model with 10 fixed seeds: 0-9. Report mean and standard deviation.
-- Estimate a 95% interval for the paired PR-AUC difference with a bootstrap over test transactions within each time step.
+- Run every stochastic model in the final experiments with 10 fixed seeds: 0-9. Smoke tests may use one seed. Report mean and standard deviation.
+- Estimate a 95% interval for the paired AP difference with a bootstrap over test transactions within each time step.
 - Seeds measure training noise and the bootstrap measures sampling noise. Neither covers new kinds of future crime.
 
 We will say relational information helps only if:
 
-1. the 95% interval for the PR-AUC gain over the best arm A model is above zero;
+1. the 95% interval for the AP gain over the best arm A model is above zero;
 2. the gain is not driven by one time step; and
 3. for GNNs, the real graph also beats the no-edge and shuffled-edge controls.
 

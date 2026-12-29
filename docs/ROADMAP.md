@@ -13,7 +13,9 @@ Each phase needs approval before it starts.
 | 06 Final evaluation | Score the test period once and analyse | Report complete, including limitations |
 | 07 Dashboard and portfolio | Present the results | Dashboard shows only saved results |
 
-## Proposed Phase 01 scope
+## Phase 01 scope
+
+Approved on 2026-12-29. Steps 4 and 7 are done, apart from confirming the CSV columns in step 4 and testing the split on real rows in step 7. The other steps wait for free disk space, free RAM and the download.
 
 1. Free space on C: and set up Kaggle access (user action).
 2. Download the approved dataset to `data/raw/` and record file sizes and SHA-256 checksums.

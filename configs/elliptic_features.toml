@@ -1,0 +1,69 @@
+# Feature manifest for the Elliptic Bitcoin dataset.
+# Indices are the published 1-based feature numbers (f1-f166), not CSV positions.
+# Meanings come from the sources below. Nothing here was guessed from the data.
+#
+# use:
+#   split_only  used for the temporal split, never as a model input
+#   primary     allowed in the primary baseline
+#   separate    allowed only in a separately reported experiment
+#   excluded    not allowed, except in an experiment labelled "leaky reference"
+#
+# "unidentified" lists features whose meaning was never recovered. They are always excluded.
+
+manifest_version = 1
+feature_count = 166
+
+[sources]
+elliptic_notice = "https://www.kaggle.com/datasets/ellipticco/elliptic-data-set (Known issues, updated 9 Dec 2026)"
+safar_2026 = "https://doi.org/10.1016/j.fsidi.2026.302124"
+safar_mapping = "https://github.com/nesfit/DeanonymizedEllipticBitcoinDataset (commit a5dbbcc655783003d942d0d54ad8404f0b7b3b93)"
+
+[[groups]]
+name = "time_step"
+first = 1
+last = 1
+scope = "local"
+use = "split_only"
+unidentified = []
+rationale = "Defines the temporal split. As an input it would let a model learn the period."
+sources = ["elliptic_notice", "safar_mapping"]
+
+[[groups]]
+name = "transaction"
+first = 2
+last = 22
+scope = "local"
+use = "primary"
+unidentified = [4, 8, 16]
+rationale = "Properties of the transaction itself: volume, fee, input and output counts, unique addresses, and statistics of input and output values."
+sources = ["safar_2026", "safar_mapping"]
+
+[[groups]]
+name = "address_history"
+first = 23
+last = 94
+scope = "local"
+use = "excluded"
+unidentified = []
+rationale = "Computed from address history up to block 575,059, after the test period. Also identical for every transaction sharing an address."
+sources = ["elliptic_notice", "safar_2026", "safar_mapping"]
+
+[[groups]]
+name = "parent_aggregates"
+first = 95
+last = 130
+scope = "aggregated"
+use = "separate"
+unidentified = [113, 114, 115, 116, 117, 118]
+rationale = "Statistics of earlier transactions, so not flagged as future information. Kept out of the baseline because they are already graph features. f101-f106 describe block height, which can reveal the period."
+sources = ["elliptic_notice", "safar_2026", "safar_mapping"]
+
+[[groups]]
+name = "child_aggregates"
+first = 131
+last = 166
+scope = "aggregated"
+use = "excluded"
+unidentified = [149, 150, 151, 152, 153, 154]
+rationale = "Statistics of later transactions that spend this transaction's outputs."
+sources = ["elliptic_notice", "safar_mapping"]

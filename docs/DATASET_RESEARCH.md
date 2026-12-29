@@ -1,11 +1,11 @@
 # Dataset research
 
-Checked on 2026-12-29. No dataset was downloaded; facts come from publisher pages, papers and official repositories. Items marked **unverified** could not be confirmed from a primary source.
+Checked on 2026-12-29. No dataset has been downloaded; facts come from publisher pages, papers and official repositories. Items marked **unverified** could not be confirmed from a primary source.
 
 ## Recommendation
 
 - **Primary: Elliptic Bitcoin dataset**, using only the features its publisher has not flagged as containing future information.
-- **Fallback: IEEE-CIS Fraud Detection**, with a graph built from shared card, address and email attributes.
+- **Conditional fallback: IEEE-CIS Fraud Detection**, subject to its licence and a workable graph, with a graph built from shared card, address and email attributes.
 
 Elliptic is the only candidate that combines real data, a native graph, usable time order, a clear licence and a working official download.
 
@@ -33,29 +33,45 @@ Hardware rows are estimates from the published sizes, not measurements. For exam
 
 **Time.** Each step is a separate connected component, and no edges cross steps [1]. A temporal split therefore cuts no edges.
 
-### Known feature leakage
+### Known leakage
 
-On 9 December 2026 Elliptic updated its Kaggle page to say that two feature groups contain information from after the transaction [1]. It also says that its own 2019 paper is affected, that results on all 166 features should be treated as an upper bound, and that the temporal split should be kept.
+Two sources agree on the main problem: Elliptic's notice of 9 December 2026 [1] and Šafář et al. [4], who recovered the feature meanings and rebuilt the documented ones exactly. The paper and the authors' feature table [12] were read in Phase 01.
 
 | Columns | Count | Content | Use here |
 |---|---|---|---|
 | f1 | 1 | Time step | Splitting only |
-| f2-f22 | 21 | Transaction's own properties | **Tabular features** |
-| f23-f94 | 72 | Address history up to 2019 | Excluded: uses the future |
-| f95-f130 | 36 | Aggregates over parent transactions | **Graph-derived features** |
-| f131-f166 | 36 | Aggregates over child transactions | Excluded: uses the future |
+| f2-f22 except below | 18 | Documented properties of the transaction | **Primary baseline** |
+| f4, f8, f16 | 3 | Transaction-level, meaning unknown | Excluded: not verified |
+| f23-f94 | 72 | Address history up to block 575,059 | Excluded: uses the future |
+| f95-f130 except below | 30 | Statistics of parent transactions | Separate experiment only |
+| f113-f118 | 6 | Parent statistics, meaning unknown | Excluded: not verified |
+| f131-f166 | 36 | Statistics of child transactions | Excluded: uses the future |
 
-This separates the research arms cleanly: f2-f22 describe a transaction alone, while f95-f130 already carry relational information. Many published "tabular" baselines use all 166 columns, so they mix the two.
+The machine-readable version is `configs/elliptic_features.toml`.
+
+Šafář et al. describe three kinds of leakage, plus a graph problem:
+
+| Finding | Paper's proposed fix | What GraphGuard can do |
+|---|---|---|
+| Values were normalised with whole-dataset statistics | Normalise with training data only | Cannot be undone; disclose it |
+| Address features use the future | Compute them as of each transaction | Exclude f23-f94 |
+| The same addresses, and labels derived from them, appear in training and test | Splits that share no addresses | Not possible with Elliptic alone; disclose it |
+| Neighbourhoods are cut off at each time step | Sample complete neighbourhoods by hops | Not possible with Elliptic alone; disclose it |
 
 ### Remaining risks
 
-- **Normalisation.** The released values were normalised with statistics from the whole dataset, according to [5] citing Šafář et al. [4]. This cannot be undone from the release alone.
-- **Parent aggregates.** The publisher does not flag f95-f130, but Phase 01 should check them where possible.
-- **Shared addresses.** About 26.6% of test transactions under the temporal split share an input address with a labelled training transaction [6]. Elliptic does not publish addresses, so this cannot be controlled with Elliptic alone.
-- **Distribution shift.** A dark market closed at step 43, and all methods in the original paper did poorly afterwards [2].
-- **Small tabular feature set.** 21 features may give low absolute scores. That is acceptable, because the comparison is the goal.
+**The experiment is leakage-mitigated, not leakage-free.**
 
-I could not open the full text of Šafář et al. [4] (the conference site refused automated access). Claims about it come from the publisher's notice and from papers that cite it. **It should be read in full in Phase 01.**
+- **Shared addresses are the most serious remaining problem.** Labels follow the input address, so a model may recognise known entities. Removing the address features takes away the direct signal but not the dependence. Another study found that 26.6% of test transactions share an input address with a labelled training transaction [6]. The paper's authors advise using Elliptic-derived data only for training, with a separate test set that shares no addresses. We cannot claim performance on unseen entities.
+- **Parent statistics see more than the released graph.** They were computed from all neighbours on the blockchain, while GNNs see only the released edges. Comparing the two directly would be unfair, so they are reported separately.
+- **Block height reveals time.** f101-f106 describe the block height of parent transactions and may act as a time marker.
+- **Child statistics.** The paper does not discuss f131-f166 as leakage; that finding comes from Elliptic's notice.
+- **Distribution shift.** A dark market closed at step 43, and all methods in the original paper did poorly afterwards [2].
+- **Labels cannot be checked independently**, because the link to real-world entities was not released.
+
+### Licensing limits
+
+Elliptic's CC BY-NC-ND 4.0 licence prohibits sharing modified versions. The paper's authors therefore did not release a corrected dataset or their transaction mapping. GraphGuard will not share converted or derived data either. Their feature table has no stated licence, so we cite it and describe the features in our own words. Their dataset builder is GPL-3, so its code must not be copied into this MIT project.
 
 ### What earlier work suggests
 
@@ -90,7 +106,7 @@ If it is used, the evaluation must also report results for entities not seen in 
 1. Elliptic Data Set, Kaggle, including "Known issues (updated 9 Dec 2026)": https://www.kaggle.com/datasets/ellipticco/elliptic-data-set
 2. Weber et al. (2019): https://arxiv.org/abs/1908.02591
 3. Maganti (2026), preprint: https://arxiv.org/abs/2604.19514
-4. Šafář et al. (2026), "The enemy of reproducibility is opacity": https://doi.org/10.1016/j.fsidi.2026.302124 (full text not read)
+4. Šafář et al. (2026), "The enemy of reproducibility is opacity": https://doi.org/10.1016/j.fsidi.2026.302124 (read in full from the authors' university copy)
 5. Liang, Trimborn and van Giersbergen (2026), preprint: https://arxiv.org/abs/2611.04000
 6. Uddin (2026), preprint: https://arxiv.org/abs/2611.29744
 7. Vesta forum reply on labelling, as quoted in search results: https://www.kaggle.com/c/ieee-fraud-detection/discussion/101203
@@ -98,5 +114,6 @@ If it is used, the evaluation must also report results for entities not seen in 
 9. Huang et al. (2022), DGraph: https://arxiv.org/abs/2207.03579
 10. PyTorch Geometric DGraphFin loader: https://github.com/pyg-team/pytorch_geometric/blob/master/torch_geometric/datasets/dgraph.py
 11. PaySim, Kaggle: https://www.kaggle.com/datasets/ealaxi/paysim1
+12. Feature table by the authors of [4]: https://github.com/nesfit/DeanonymizedEllipticBitcoinDataset
 
 IEEE-CIS row count and fraud rate come from papers that use the dataset, such as https://arxiv.org/abs/2208.14417 for the 3.5% rate. The non-commercial term is quoted by a third party (https://github.com/SmartMobileHouse/fraud-decision-lab/blob/main/DATA_LICENSES.md); the official rules page could not be read without a browser. PaySim's fraud count comes from https://arxiv.org/abs/2601.21789, and its exact row count was not confirmed on the publisher's page.

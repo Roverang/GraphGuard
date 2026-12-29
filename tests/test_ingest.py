@@ -16,7 +16,7 @@ from graphguard.preprocessing.ingest import (
     ingest,
     sha256_of,
 )
-from graphguard.preprocessing.load import load_partition
+from graphguard.preprocessing.load import load_edges, load_partition
 from graphguard.preprocessing.split import Partition
 
 from .test_feature_manifest import MANIFEST
@@ -51,6 +51,7 @@ def make_zip(path, rows=ROWS, edges=EDGE_ROWS, class_rows=None, overrides=None, 
     overrides = overrides or {}
     class_rows = class_rows or [(tx_id, code) for tx_id, _, code in rows]
     lines = [feature_line(tx_id, step, overrides.get(tx_id)) for tx_id, step, _ in rows]
+    path.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(path, "w") as archive:
         archive.writestr(FEATURES, "\n".join([*lines, *extra]) + "\n")
         archive.writestr(CLASSES, "txId,class\n" + "".join(f"{i},{c}\n" for i, c in class_rows))
@@ -146,6 +147,14 @@ def test_loader_guards_test_data_and_excluded_features(tmp_path):
     with pytest.raises(ValueError, match="not model inputs"):
         load_partition(tmp_path, manifest, Partition.TRAIN, use="excluded")
     assert len(load_partition(tmp_path, manifest, Partition.TEST, final_evaluation=True)) == 2
+
+
+def test_edges_are_loaded_for_one_partition_only(tmp_path):
+    ingest(make_zip(tmp_path / "a.zip"), tmp_path)
+    assert load_edges(tmp_path, Partition.TRAIN).to_numpy().tolist() == [[10, 11], [12, 13]]
+    assert load_edges(tmp_path, Partition.VALIDATION).empty
+    with pytest.raises(PermissionError, match="reserved"):
+        load_edges(tmp_path, Partition.TEST)
 
 
 def test_later_data_does_not_change_training_data(tmp_path):

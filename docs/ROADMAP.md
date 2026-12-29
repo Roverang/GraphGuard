@@ -13,6 +13,10 @@ Each phase needs approval before it starts.
 | 06 Final evaluation | Score the test period once and analyse | Report complete, including limitations |
 | 07 Dashboard and portfolio | Present the results | Dashboard shows only saved results |
 
+## Phase 02 scope
+
+Completed on 2026-12-29. See the [EDA report](../reports/EDA_REPORT.md).
+
 ## Phase 01 scope
 
 Completed on 2026-12-29. See the [data quality report](../reports/DATA_QUALITY.md).

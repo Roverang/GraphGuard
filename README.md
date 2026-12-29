@@ -12,7 +12,7 @@ GraphGuard compares three approaches on the same data, splits and metrics:
 
 ## Status
 
-Phase 01 (data and leakage checks) is complete. The Elliptic data is ingested, and [every published count matches](reports/DATA_QUALITY.md). **No model has been trained, and there are no results yet.**
+Phase 02 (exploratory analysis) is complete. The Elliptic data is ingested, [every published count matches](reports/DATA_QUALITY.md), and the training period is described in the [EDA report](reports/EDA_REPORT.md). **No model has been trained, and there are no results yet.**
 
 The primary dataset is the Elliptic Bitcoin dataset. In December 2026 its publisher confirmed that 108 of its 166 features use information from after the transaction. GraphGuard excludes those features from its main experiments, but some leakage remains. See [docs/DATASET_RESEARCH.md](docs/DATASET_RESEARCH.md).
 
@@ -41,6 +41,18 @@ ruff check .
 ruff format --check .
 pytest
 ```
+
+## Regenerate the analysis
+
+After [getting the data](docs/DATA_ACQUISITION.md):
+
+```powershell
+python -m pip install -e ".[dev,eda,notebook]"
+python scripts/run_eda.py
+jupyter execute --inplace notebooks/01_eda.ipynb
+```
+
+If memory is short, set `$env:OPENBLAS_NUM_THREADS = "2"` first.
 
 ## Documentation
 

@@ -18,6 +18,8 @@ Status is **Accepted**, **Proposed** (needs approval) or **Resolved** (no longer
 | D-012 | 2026-12-29 | Add NumPy, pandas and PyArrow | Needed for ingestion and loading | Accepted |
 | D-013 | 2026-12-29 | Lower the ingestion RAM requirement from 4 GB to 1.5 GB free | The first figure was a guess; streaming from the zip peaked at about 600 MB | Accepted |
 | D-014 | 2026-12-29 | The loader refuses test data unless `final_evaluation=True` | Keeps the test period reserved | Accepted |
+| D-015 | 2026-12-29 | Evaluation protocol is final: 30 tuning trials per family, tuning seed 0, 2,000 bootstrap samples, no refit on validation | Fixed before any model was trained | Accepted |
+| D-016 | 2026-12-29 | Leave parent block-height features f101, f102 and f104 out of the separate experiment | In training they almost perfectly separate early from late periods, so they act as a clock | Proposed |
 
 ## Open questions
 

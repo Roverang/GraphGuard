@@ -1,6 +1,8 @@
 # Evaluation protocol
 
-The split, primary metric and seeds are approved. The experiment is leakage-mitigated, not leakage-free. The protocol assumes Elliptic and will be frozen before any model is scored on the test period. Later changes must be logged in `DECISIONS.md`.
+**Status: final, 2026-12-29**, fixed before any model was trained. Settings are in `configs/evaluation.toml`. Later changes must be logged in `DECISIONS.md` with a reason, and none may be based on test results.
+
+The experiment is leakage-mitigated, not leakage-free.
 
 ## Prediction setting
 
@@ -51,7 +53,7 @@ Elliptic has no edges between time steps, so a temporal split creates no cross-s
 |---|---|
 | Average precision (AP), illicit class | **Primary** |
 | ROC-AUC | Secondary; can look strong under imbalance |
-| Precision, recall, F1 for the illicit class | At the threshold that maximises validation F1 |
+| Precision, recall, F1 for the illicit class | At the threshold that maximises validation F1; ties take the highest threshold |
 | Confusion matrix | At the same threshold, as counts |
 | AP and F1 by time step | Shows change over time |
 
@@ -63,8 +65,9 @@ Results are reported for the full test period and separately for steps 35-42 and
 
 ## Fair comparison
 
-- Same splits, labelled rows and metric code for every model.
-- Same number of tuning trials per model family, set before tuning; search spaces are published.
+- Same splits and metric code for every model.
+- **Identical evaluation sets.** Every model scores every labelled transaction: 3,513 in validation and 16,670 in test. Each run saves `tx_id` and score, and comparison code must reject runs whose IDs differ. A model that cannot score a transaction may not skip it.
+- 30 tuning trials per model family, using seed 0 and scored by validation AP. Search spaces are published.
 - Test labels are never used to choose features, tune models or set thresholds.
 - The tree model chosen for A is also used for B.
 - Record training time and parameter counts.
@@ -72,8 +75,8 @@ Results are reported for the full test period and separately for steps 35-42 and
 
 ## Uncertainty and decision rule
 
-- Run every stochastic model in the final experiments with 10 fixed seeds: 0-9. Smoke tests may use one seed. Report mean and standard deviation.
-- Estimate a 95% interval for the paired AP difference with a bootstrap over test transactions within each time step.
+- Run every stochastic model in the final experiments with 10 fixed seeds: 0-9. Smoke tests may use one seed. Each seed gets its own validation threshold. Deterministic models, such as logistic regression, run once. Report mean and standard deviation.
+- Estimate a 95% interval for the paired AP difference with 2,000 bootstrap samples of test transactions, drawn within each time step. Every model is scored on the same samples. For models with several seeds, average AP over seeds within each sample.
 - Seeds measure training noise and the bootstrap measures sampling noise. Neither covers new kinds of future crime.
 
 We will say relational information helps only if:
@@ -83,6 +86,16 @@ We will say relational information helps only if:
 3. for GNNs, the real graph also beats the no-edge and shuffled-edge controls.
 
 Otherwise we report that no reliable improvement was found.
+
+## Residual leakage and limits
+
+These cannot be fixed with the released data and must appear in every results write-up:
+
+1. Released values were normalised with statistics that include the validation and test periods. Phase 01 confirmed this.
+2. The same addresses, and labels derived from them, can appear in training and test. Elliptic does not publish addresses, so this cannot be measured here. Results do not show performance on unseen entities.
+3. The released graph is cut off at each time step, so some parents are missing.
+4. Labels come from Elliptic and cannot be checked independently.
+5. The supplied parent statistics use neighbours outside the released graph, so they are not directly comparable with a GNN on that graph.
 
 ## Reproducibility
 

@@ -11,6 +11,26 @@ from graphguard.preprocessing.labels import Label, is_supervised
 from graphguard.preprocessing.split import TIME_STEPS, Partition
 
 
+def _partition_filter(partition: Partition, final_evaluation: bool) -> list[tuple]:
+    if partition is Partition.TEST and not final_evaluation:
+        raise PermissionError("test data is reserved: pass final_evaluation=True")
+    steps = TIME_STEPS[partition]
+    return [("time_step", ">=", steps.start), ("time_step", "<", steps.stop)]
+
+
+def load_edges(
+    processed_dir: Path, partition: Partition, *, final_evaluation: bool = False
+) -> pd.DataFrame:
+    """Return the directed edges inside one partition. No edge crosses time steps."""
+    nodes = pd.read_parquet(
+        processed_dir / "nodes.parquet",
+        columns=["tx_id"],
+        filters=_partition_filter(partition, final_evaluation),
+    )
+    edges = pd.read_parquet(processed_dir / "edges.parquet")
+    return edges[edges["source"].isin(nodes["tx_id"])].reset_index(drop=True)
+
+
 def load_partition(
     processed_dir: Path,
     manifest: FeatureManifest,
@@ -26,11 +46,7 @@ def load_partition(
     """
     if use not in {"primary", "separate"}:
         raise ValueError(f"features marked {use!r} are not model inputs")
-    if partition is Partition.TEST and not final_evaluation:
-        raise PermissionError("test data is reserved: pass final_evaluation=True")
-
-    steps = TIME_STEPS[partition]
-    in_partition = [("time_step", ">=", steps.start), ("time_step", "<", steps.stop)]
+    in_partition = _partition_filter(partition, final_evaluation)
     columns = [f"f{i}" for i in manifest.allowed(use)]
     nodes = pd.read_parquet(
         processed_dir / "nodes.parquet",

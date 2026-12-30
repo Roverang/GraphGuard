@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "graphguard"
-version = "1.0.0"
+version = "1.0.1"
 description = "Leakage-mitigated comparison of tabular, graph-enhanced and GNN models for illicit transaction detection"
 readme = "README.md"
 requires-python = ">=3.12"

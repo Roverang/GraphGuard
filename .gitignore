@@ -44,4 +44,8 @@ htmlcov/
 .idea/
 .DS_Store
 Thumbs.db
-.claude/settings.local.json
+
+# Private notes and local assistant settings
+.claude/
+CLAUDE.md
+docs/INTERVIEW_PREP.md

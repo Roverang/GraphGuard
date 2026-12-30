@@ -12,7 +12,7 @@ All phases were completed by 2026-12-30. See the [results](../reports/RESULTS.md
 | 05 GNNs | Arm C and its controls | Runs fit in 4 GB of GPU memory or on CPU |
 | 06 Final evaluation | Score the test period once and analyse | Report complete, including limitations |
 | 07 Dashboard | Present the results | Dashboard shows only saved results |
-| 08 Release | README, interview preparation, final checks | Full test suite passes |
+| 08 Release | README, release, final checks | Full test suite passes |
 
 ## Phase 02 scope
 

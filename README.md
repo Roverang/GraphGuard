@@ -107,7 +107,6 @@ Tuning and freezing took about 100 minutes on a laptop CPU and skip finished mod
 ## Documentation
 
 - [Results](reports/RESULTS.md)
-- [Interview preparation](docs/INTERVIEW_PREP.md)
 - [Project specification](docs/PROJECT_SPEC.md)
 - [Dataset research](docs/DATASET_RESEARCH.md)
 - [Getting the data](docs/DATA_ACQUISITION.md)
